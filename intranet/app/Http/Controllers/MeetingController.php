@@ -26,7 +26,7 @@ class MeetingController extends Controller
      */
     public function create()
     {
-        //
+        return view('administrator.formMeeting');
     }
 
     /**
@@ -34,7 +34,13 @@ class MeetingController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        Meeting::create([
+            'name' => request('name'),
+            'date' => request('date'),
+            'time' => request('time'),
+            'city' => request('city'),
+            'pdf_info' => ('pdf_info')
+        ]);
     }
 
     /**
@@ -48,9 +54,14 @@ class MeetingController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Meeting $meeting)
     {
-        //
+        return view(
+            "meeting.editMeeting",
+            [
+                'meeting' => $meeting
+            ]
+        );
     }
 
     /**
@@ -64,8 +75,12 @@ class MeetingController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Meeting $meeting)
     {
-        //
+        $meeting->delete();
+
+        return redirect()
+            ->route('meetings.index')
+            ->with('success', 'Meeting eliminado correctamente');
     }
 }
