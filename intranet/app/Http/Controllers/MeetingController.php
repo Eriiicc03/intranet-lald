@@ -26,7 +26,7 @@ class MeetingController extends Controller
      */
     public function create()
     {
-        return view('administrator.formMeeting');
+        return view('meeting.formMeeting');
     }
 
     /**
