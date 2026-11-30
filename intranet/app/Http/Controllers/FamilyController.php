@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Family;
 
 class FamilyController extends Controller
 {
@@ -11,7 +12,13 @@ class FamilyController extends Controller
      */
     public function index()
     {
-        //
+        $family = Family::get();
+        return view(
+            'family.listFamily',
+            [
+                'families' => $family
+            ]
+        );
     }
 
     /**
@@ -19,7 +26,7 @@ class FamilyController extends Controller
      */
     public function create()
     {
-        //
+        return view('family.formFamily');
     }
 
     /**
@@ -27,7 +34,14 @@ class FamilyController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        Family::create([
+            'user_id' => request('user_id'),
+            'address' => request('address'),
+            'photo_consent' => $request->boolean('photo_consent'),
+            'whatsapp_consent' => $request->boolean('whatsapp_consent'),
+            'data_consent' => $request->boolean('data_consent')
+        ]);
+        return redirect()->route('families.index');
     }
 
     /**
@@ -35,7 +49,9 @@ class FamilyController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return view('family.showFamily', [
+            'administrator' => $administrator
+        ]);
     }
 
     /**
