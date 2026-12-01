@@ -67,9 +67,25 @@ class MeetingController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Meeting $meeting)
     {
-        //
+        $data = [
+            'name' => $request->input('name'),
+            'date' => $request->input('date'),
+            'time' => $request->input('time'),
+            'city' => $request->input('city'),
+        ];
+
+        // Solo se cambia el PDF si se ha subido uno nuevo
+        if ($request->hasFile('pdf_info')) {
+            $data['pdf_info'] = $request->file('pdf_info')->store('meetings', 'public');
+        }
+
+        $meeting->update($data);
+
+        return redirect()
+            ->route('meetings.index')
+            ->with('success', 'Meeting actualizado correctamente');
     }
 
     /**
