@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Family;
+use App\Models\User;
 
 class FamilyController extends Controller
 {
@@ -34,13 +35,22 @@ class FamilyController extends Controller
      */
     public function store(Request $request)
     {
+$user = User::create([
+    'name' => $request->input('name'),
+    'email' => $request->input('email'),
+    'phone' => $request->input('phone'),
+    'password' => $request->input('password'),
+    'role' => 'family',
+]);
+
         Family::create([
-            'user_id' => request('user_id'),
-            'address' => request('address'),
+            'user_id' => $user->id,
+            'address' => $request->input('address'),
             'photo_consent' => $request->boolean('photo_consent'),
             'whatsapp_consent' => $request->boolean('whatsapp_consent'),
-            'data_consent' => $request->boolean('data_consent')
+            'data_consent' => $request->boolean('data_consent'),
         ]);
+
         return redirect()->route('families.index');
     }
 
@@ -49,8 +59,10 @@ class FamilyController extends Controller
      */
     public function show(string $id)
     {
+        $family = Family::findOrFail($id);
+
         return view('family.showFamily', [
-            'administrator' => $administrator
+            'family' => $family
         ]);
     }
 
@@ -59,22 +71,50 @@ class FamilyController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $family = Family::with('user')->findOrFail($id);
+
+        return view('family.formFamily', [
+            'family' => $family
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        //
+public function update(Request $request, string $id)
+{
+    $family = Family::with('user')->findOrFail($id);
+
+    $userData = [
+        'name' => $request->input('name'),
+        'email' => $request->input('email'),
+        'phone' => $request->input('phone'),
+    ];
+
+    if ($request->filled('password')) {
+        $userData['password'] = $request->input('password');
     }
+
+    $family->user->update($userData);
+
+    $family->update([
+        'address' => $request->input('address'),
+        'photo_consent' => $request->boolean('photo_consent'),
+        'whatsapp_consent' => $request->boolean('whatsapp_consent'),
+        'data_consent' => $request->boolean('data_consent'),
+    ]);
+
+    return redirect()->route('families.index');
+}
 
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(string $id)
     {
-        //
+        $user = User::findOrFail($id);
+        $user->delete();
+
+        return redirect()->route('families.index');
     }
 }
