@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Presentation;
+use Illuminate\Support\Facades\Storage;
 
 class PresentationController extends Controller
 {
@@ -11,7 +13,13 @@ class PresentationController extends Controller
      */
     public function index()
     {
-        //
+        $presentations = Presentation::withCount('photoPres')->get();
+        return view(
+            'administrator.presentation.listPresentation',
+            [
+                'presentations' => $presentations
+            ]
+        );
     }
 
     /**
@@ -19,7 +27,7 @@ class PresentationController extends Controller
      */
     public function create()
     {
-        //
+        return view('administrator.presentation.formPresentation');
     }
 
     /**
@@ -27,7 +35,19 @@ class PresentationController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = [
+            'speaker' => $request->input('speaker'),
+            'date' => $request->input('date'),
+            'city' => $request->input('city'),
+            'minutes' => $request->input('minutes'),
+            'address' => $request->input('address'),
+            ];
+        
+            Presentation::create($data);
+
+            return redirect()
+                ->route('presentations.index')
+                ->with('success', 'Presentation creada correctamente');
     }
 
     /**
@@ -41,24 +61,45 @@ class PresentationController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Presentation $presentation)
     {
-        //
+        return view(
+            'administrator.presentation.editPresentation',
+            [
+                'presentation' => $presentation
+            ]
+        );
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Presentation $presentation)
     {
-        //
+          $data = [
+            'speaker' => $request->input('speaker'),
+            'date' => $request->input('date'),
+            'city' => $request->input('city'),
+            'minutes' => $request->input('minutes'),
+            'address' => $request->input('address'),
+            ];
+
+            $presentation->update($data);
+
+            return redirect()
+                ->route('presentations.index')
+                ->with('success', 'Presentation actualizada correctamente');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Presentation $presentation)
     {
-        //
+        $presentation->delete();
+
+        return redirect()
+            ->route('presentations.index')
+            ->with('success', 'Presentacion eliminada correctamente');
     }
 }
