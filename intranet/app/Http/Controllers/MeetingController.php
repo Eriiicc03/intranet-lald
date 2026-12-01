@@ -15,7 +15,7 @@ class MeetingController extends Controller
     {
         $meetings = Meeting::withCount('photoMees')->get();
         return view(
-            'meeting.listMeeting',
+            'administrator.meeting.listMeeting',
             [
                 'meetings' => $meetings
             ]
@@ -27,7 +27,7 @@ class MeetingController extends Controller
      */
     public function create()
     {
-        return view('meeting.formMeeting');
+        return view('administrator.meeting.formMeeting');
     }
 
     /**
@@ -67,7 +67,7 @@ class MeetingController extends Controller
     public function edit(Meeting $meeting)
     {
         return view(
-            "meeting.editMeeting",
+            "administrator.meeting.editMeeting",
             [
                 'meeting' => $meeting
             ]

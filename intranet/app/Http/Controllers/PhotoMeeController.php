@@ -14,7 +14,7 @@ class PhotoMeeController extends Controller
      */
     public function index(Meeting $meeting)
     {
-        return view('meeting.photo_mee.listPhotoMee', [
+        return view('administrator.meeting.photo_mee.listPhotoMee', [
             'meeting' => $meeting,
             'photos' => $meeting->photoMees,
         ]);
