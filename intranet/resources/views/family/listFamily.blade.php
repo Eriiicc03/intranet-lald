@@ -8,7 +8,6 @@
 <table>
     <thead>
         <tr>
-            <th>ID</th>
             <th>Nombre</th>
             <th>Email</th>
             <th>Dirección</th>
@@ -18,7 +17,6 @@
     <tbody>
         @foreach ($families as $family)
             <tr>
-                <td>{{ $family->user_id }}</td>
                 <td>{{ $family->user->name }}</td>
                 <td>{{ $family->user->email }}</td>
                 <td>{{ $family->address }}</td>

@@ -33,7 +33,6 @@
             <input type="checkbox" name="photo_consent" value="1" @checked($family->photo_consent ?? false)>
             Consentimiento para el uso de fotos
         </label>
-
         <input type="submit" value="{{ isset($family) ? 'Actualizar' : 'Enviar' }}">
     </form>
 </body>

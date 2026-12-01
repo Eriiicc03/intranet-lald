@@ -35,13 +35,13 @@ class FamilyController extends Controller
      */
     public function store(Request $request)
     {
-$user = User::create([
-    'name' => $request->input('name'),
-    'email' => $request->input('email'),
-    'phone' => $request->input('phone'),
-    'password' => $request->input('password'),
-    'role' => 'family',
-]);
+    $user = User::create([
+        'name' => $request->input('name'),
+        'email' => $request->input('email'),
+        'phone' => $request->input('phone'),
+        'password' => $request->input('password'),
+        'role' => 'family',
+    ]);
 
         Family::create([
             'user_id' => $user->id,
