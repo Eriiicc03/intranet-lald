@@ -10,7 +10,13 @@
         <td>{{$meeting->date}}</td>
         <td>{{$meeting->time}}</td>
         <td>{{$meeting->city}}</td>
-        <td>{{$meeting->pdf_info}}</td>
+        <td>
+            @if ($meeting->pdf_info)
+            <a href="{{ asset('storage/' . $meeting->pdf_info) }}" download>Descargar PDF</a>
+            @else
+            —
+            @endif
+        </td>
         <td><a href="{{ route('meetings.edit', $meeting) }}">Editar</a></td>
         <td><a href="{{ route('meetings.photos.index', $meeting) }}">Fotos ({{ $meeting->photo_mees_count }})</a></td>
         <td>
