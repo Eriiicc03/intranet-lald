@@ -8,7 +8,8 @@
 </head>
 
 <body>
-    <form action="{{route('meetings.store')}}" method="POST">
+    <form action="{{route('meetings.store')}}" method="POST" enctype="multipart/form-data">
+        @csrf
         <input type="text" name="name">
         <input type="date" name="date">
         <input type="time" name="time">

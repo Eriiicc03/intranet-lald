@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Meeting;
+use Illuminate\Support\Facades\Storage;
 
 class MeetingController extends Controller
 {
@@ -12,7 +13,7 @@ class MeetingController extends Controller
      */
     public function index()
     {
-        $meetings = Meeting::get();
+        $meetings = Meeting::withCount('photoMees')->get();
         return view(
             'meeting.listMeeting',
             [
@@ -34,13 +35,22 @@ class MeetingController extends Controller
      */
     public function store(Request $request)
     {
-        Meeting::create([
-            'name' => request('name'),
-            'date' => request('date'),
-            'time' => request('time'),
-            'city' => request('city'),
-            'pdf_info' => ('pdf_info')
-        ]);
+        $data = [
+            'name' => $request->input('name'),
+            'date' => $request->input('date'),
+            'time' => $request->input('time'),
+            'city' => $request->input('city'),
+        ];
+
+        if ($request->hasFile('pdf_info')) {
+            $data['pdf_info'] = $request->file('pdf_info')->store('meetings', 'public');
+        }
+
+        Meeting::create($data);
+
+        return redirect()
+            ->route('meetings.index')
+            ->with('success', 'Meeting creado correctamente');
     }
 
     /**
@@ -78,6 +88,9 @@ class MeetingController extends Controller
 
         // Solo se cambia el PDF si se ha subido uno nuevo
         if ($request->hasFile('pdf_info')) {
+            if ($meeting->pdf_info) {
+                Storage::disk('public')->delete($meeting->pdf_info);
+            }
             $data['pdf_info'] = $request->file('pdf_info')->store('meetings', 'public');
         }
 
@@ -93,6 +106,15 @@ class MeetingController extends Controller
      */
     public function destroy(Meeting $meeting)
     {
+        // 1. Borrar la carpeta con todas las fotos del meeting
+        Storage::disk('public')->deleteDirectory("meetings/{$meeting->id_meet}");
+
+        // 2. Borrar el PDF, si tiene
+        if ($meeting->pdf_info) {
+            Storage::disk('public')->delete($meeting->pdf_info);
+        }
+
+        // 3. Borrar el meeting (el cascade se lleva las filas de photo_mee)
         $meeting->delete();
 
         return redirect()

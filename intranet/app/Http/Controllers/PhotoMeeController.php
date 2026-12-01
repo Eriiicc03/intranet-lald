@@ -3,15 +3,21 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Meeting;
+use App\Models\PhotoMee;
+use Illuminate\Support\Facades\Storage;
 
 class PhotoMeeController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Meeting $meeting)
     {
-        //
+        return view('meeting.photo_mee.listPhotoMee', [
+            'meeting' => $meeting,
+            'photos' => $meeting->photoMees,
+        ]);
     }
 
     /**
@@ -25,9 +31,19 @@ class PhotoMeeController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, Meeting $meeting)
     {
-        //
+        $request->validate([
+            'photos' => 'required|array',
+            'photos.*' => 'image|max:5120',
+        ]);
+
+        foreach ($request->file('photos') as $file) {
+            $meeting->photoMees()->create([
+                'path' => $file->store("meetings/{$meeting->id_meet}", 'public')
+            ]);
+        }
+        return back()->with('success', 'Fotos subidas correctamente');
     }
 
     /**
@@ -57,8 +73,11 @@ class PhotoMeeController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(PhotoMee $photo)
     {
-        //
+        Storage::disk('public')->delete($photo->path);
+        $photo->delete();
+
+        return back()->with('success', 'Foto eliminada');
     }
 }
