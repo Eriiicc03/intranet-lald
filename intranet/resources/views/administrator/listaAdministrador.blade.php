@@ -6,6 +6,13 @@
 @section('content')
 <a href="{{route('administrators.create')}}"> Nuevo administrador</a>
 <table>
+    <thead>
+        <tr>
+            <th>Usuario</th>
+            <th>Contraseña</th>
+            <th></th>
+        </tr>
+    </thead>
     @foreach ($administrators as $administrator)
     <tr>
         <td>{{$administrator->user}}</td>

@@ -96,6 +96,9 @@ class PresentationController extends Controller
      */
     public function destroy(Presentation $presentation)
     {
+        // Borrar la carpeta con las fotos de la presentation
+        Storage::disk('public')->deleteDirectory("presentations/{$presentation->id_pres}");
+
         $presentation->delete();
 
         return redirect()

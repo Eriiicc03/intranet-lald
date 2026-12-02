@@ -34,5 +34,7 @@ Route::resource('publicactions', PublicationController::class);
 Route::resource('meetings.photos', PhotoMeeController::class)
     ->shallow()
     ->only(['index', 'store', 'destroy']);
-Route::resource('photo-pres', PhotoPreController::class);
+//Anidado a presentations (sin shallow para no chocar con photos.destroy de meetings)
+Route::resource('presentations.photos', PhotoPreController::class)
+    ->only(['index', 'store', 'destroy']);
 Route::resource('requests', RequestController::class);

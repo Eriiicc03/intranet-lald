@@ -4,6 +4,18 @@
 @section('content')
 <a href="{{route('meetings.create')}}">Nuevo Meeting</a>
 <table>
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Ciudad</th>
+            <th>PDF</th>
+            <th></th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
     @foreach ($meetings as $meeting)
     <tr>
         <td>{{$meeting->name}}</td>

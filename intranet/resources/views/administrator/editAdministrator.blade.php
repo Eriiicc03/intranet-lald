@@ -1,19 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Editar administrador</title>
 </head>
 
 <body>
-
+    <h2>Editar administrador</h2>
     <form action="{{route('administrators.store')}}" method="POST">
-        <input type="text" name="user" value="{{$administrator->user}}">
-        <input type="text" name="password" value="{{$administrator->password}}">
+        <div style="margin-bottom: 0.75rem;">
+            <label for="user">Usuario</label><br>
+            <input type="text" id="user" name="user" value="{{$administrator->user}}">
+        </div>
+        <div style="margin-bottom: 0.75rem;">
+            <label for="password">Contraseña</label><br>
+            <input type="text" id="password" name="password" value="{{$administrator->password}}">
+        </div>
         <input type="submit" value="Enviar">
-
     </form>
 </body>
 </html>
