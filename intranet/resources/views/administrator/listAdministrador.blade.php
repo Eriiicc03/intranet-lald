@@ -17,7 +17,8 @@
     <tr>
         <td>{{$administrator->user}}</td>
         <td>{{$administrator->password}}</td>
-        <td><a href="{{route('administrators.edit', $administrator)}}">Editar</a>
+        <td><a href="{{ route('administrators.show', $administrator) }}">Info</a>
+            <a href="{{route('administrators.edit', $administrator)}}">Editar</a>
             <form action="{{ route('administrators.destroy', $administrator) }}" method="POST"
                 onsubmit="return confirm('¿Seguro que quieres eliminar a {{ $administrator->user }}?')">
                 @csrf

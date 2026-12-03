@@ -49,10 +49,13 @@ class AdministratorController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Administrator $administrator)
     {
-        //
+        return view('administrator.showAdministrator', [
+            'administrator' => $administrator
+        ]);
     }
+    
 
     /**
      * Show the form for editing the specified resource.

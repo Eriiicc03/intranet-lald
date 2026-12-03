@@ -29,7 +29,7 @@ Route::resource('patients', PatientController::class);
 Route::resource('services', ServiceController::class);
 Route::resource('meetings', MeetingController::class);
 Route::resource('presentations', PresentationController::class);
-Route::resource('publicactions', PublicationController::class);
+Route::resource('publications', PublicationController::class);
 //Anidado a meetings
 Route::resource('meetings.photos', PhotoMeeController::class)
     ->shallow()
