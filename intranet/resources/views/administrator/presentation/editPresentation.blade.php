@@ -7,7 +7,7 @@
 </head>
 <body>
     <h2>Editar presentación</h2>
-    <form action="{{ route('presentations.update', $presentation) }}" method="POST">
+    <form action="{{ route('presentations.update', $presentation) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
         <div style="margin-bottom: 0.75rem;">
@@ -29,6 +29,10 @@
         <div style="margin-bottom: 0.75rem;">
             <label for="address">Dirección</label><br>
             <input type="text" id="address" name="address" value="{{ old('address', $presentation->address) }}">
+        </div>
+        <div style="margin-bottom: 0.75rem;">
+            <label for="pdf_info">PDF informativo (déjalo vacío para mantener el actual)</label><br>
+            <input type="file" id="pdf_info" name="pdf_info" accept="application/pdf,.pdf">
         </div>
         <input type="submit" value="Guardar cambios">
     </form>

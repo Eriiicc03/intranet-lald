@@ -11,6 +11,7 @@
             <th>Ciudad</th>
             <th>Minutos</th>
             <th>Dirección</th>
+            <th>PDF</th>
             <th>Creada</th>
             <th>Actualizada</th>
             <th></th>
@@ -25,6 +26,13 @@
         <td>{{$presentation->city}}</td>
         <td>{{$presentation->minutes}}</td>
         <td>{{$presentation->address}}</td>
+        <td>
+            @if ($presentation->pdf_info)
+            <a href="{{ asset('storage/' . $presentation->pdf_info) }}" download>Descargar PDF</a>
+            @else
+            —
+            @endif
+        </td>
         <td>{{$presentation->created_at}}</td>
         <td>{{$presentation->updated_at}}</td>
         <td><a href="{{ route('presentations.edit', $presentation) }}">Editar</a></td>

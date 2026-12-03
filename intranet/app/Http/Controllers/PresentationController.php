@@ -41,13 +41,16 @@ class PresentationController extends Controller
             'city' => $request->input('city'),
             'minutes' => $request->input('minutes'),
             'address' => $request->input('address'),
-            ];
-        
-            Presentation::create($data);
+        ];
 
-            return redirect()
-                ->route('presentations.index')
-                ->with('success', 'Presentation creada correctamente');
+        if ($request->hasFile('pdf_info')) {
+            $data['pdf_info'] = $request->file('pdf_info')->store('presentations', 'public');
+        }
+        Presentation::create($data);
+
+        return redirect()
+            ->route('presentations.index')
+            ->with('success', 'Presentation creada correctamente');
     }
 
     /**
@@ -76,19 +79,25 @@ class PresentationController extends Controller
      */
     public function update(Request $request, Presentation $presentation)
     {
-          $data = [
+        $data = [
             'speaker' => $request->input('speaker'),
             'date' => $request->input('date'),
             'city' => $request->input('city'),
             'minutes' => $request->input('minutes'),
             'address' => $request->input('address'),
-            ];
+        ];
 
-            $presentation->update($data);
+        if ($request->hasFile('pdf_info')) {
+            if ($presentation->pdf_info) {
+                Storage::disk('public')->delete($presentation->pdf_info);
+            }
+            $data['pdf_info'] = $request->file('pdf_info')->store('presentations', 'public');
+        }
+        $presentation->update($data);
 
-            return redirect()
-                ->route('presentations.index')
-                ->with('success', 'Presentation actualizada correctamente');
+        return redirect()
+            ->route('presentations.index')
+            ->with('success', 'Presentation actualizada correctamente');
     }
 
     /**
@@ -99,6 +108,11 @@ class PresentationController extends Controller
         // Borrar la carpeta con las fotos de la presentation
         Storage::disk('public')->deleteDirectory("presentations/{$presentation->id_pres}");
 
+
+        //Borrar PDF
+        if ($presentation->pdf_info) {
+            Storage::disk('public')->delete($presentation->pdf_info);
+        }
         $presentation->delete();
 
         return redirect()

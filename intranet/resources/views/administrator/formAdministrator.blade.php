@@ -10,6 +10,7 @@
 <body>
     <h2>Nuevo administrador</h2>
     <form action="{{route('administrators.store')}}" method="POST">
+        @csrf
         <div style="margin-bottom: 0.75rem;">
             <label for="user">Usuario</label><br>
             <input type="text" id="user" name="user">

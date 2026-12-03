@@ -14,7 +14,7 @@ class AdministratorController extends Controller
     {
         $administrators = Administrator::get();
         return view(
-            'administrator.listaAdministrador',
+            'administrator.listAdministrador',
             [
                 'administrators' => $administrators
             ]
@@ -35,11 +35,15 @@ class AdministratorController extends Controller
     public function store(Request $request)
     {
 
+        // La contraseña se hashea sola por el cast 'hashed' del modelo
         Administrator::create([
-            'user' => request('user'),
-            'password' => request('password')
+            'user' => $request->input('user'),
+            'password' => $request->input('password'),
         ]);
-        // return redirect()->route('listaAdministrador');
+
+        return redirect()
+            ->route('administrators.index')
+            ->with('success', 'Administrador creado correctamente');
     }
 
     /**
@@ -66,9 +70,20 @@ class AdministratorController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Administrator $administrator)
     {
-        //
+        $administrator->user = $request->input('user');
+
+        // Solo se cambia la contraseña si se ha escrito una nueva
+        if ($request->filled('password')) {
+            $administrator->password = $request->input('password');
+        }
+
+        $administrator->save();
+
+        return redirect()
+            ->route('administrators.index')
+            ->with('success', 'Administrador actualizado correctamente');
     }
 
     /**
