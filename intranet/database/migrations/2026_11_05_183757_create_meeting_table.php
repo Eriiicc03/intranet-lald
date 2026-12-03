@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('meeting', function (Blueprint $table) {
             $table->id('id_meet');
+            $table->string('name');
             $table->date('date');
             $table->time('time');
             $table->string('city');

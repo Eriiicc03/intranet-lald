@@ -30,6 +30,11 @@ Route::resource('services', ServiceController::class);
 Route::resource('meetings', MeetingController::class);
 Route::resource('presentations', PresentationController::class);
 Route::resource('publications', PublicationController::class);
-Route::resource('photo-mees', PhotoMeeController::class);
-Route::resource('photo-pres', PhotoPreController::class);
+//Anidado a meetings
+Route::resource('meetings.photos', PhotoMeeController::class)
+    ->shallow()
+    ->only(['index', 'store', 'destroy']);
+//Anidado a presentations (sin shallow para no chocar con photos.destroy de meetings)
+Route::resource('presentations.photos', PhotoPreController::class)
+    ->only(['index', 'store', 'destroy']);
 Route::resource('requests', RequestController::class);

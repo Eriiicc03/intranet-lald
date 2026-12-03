@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Meeting;
+use Illuminate\Support\Facades\Storage;
 
 class MeetingController extends Controller
 {
@@ -11,7 +13,13 @@ class MeetingController extends Controller
      */
     public function index()
     {
-        //
+        $meetings = Meeting::withCount('photoMees')->get();
+        return view(
+            'administrator.meeting.listMeeting',
+            [
+                'meetings' => $meetings
+            ]
+        );
     }
 
     /**
@@ -19,7 +27,7 @@ class MeetingController extends Controller
      */
     public function create()
     {
-        //
+        return view('administrator.meeting.formMeeting');
     }
 
     /**
@@ -27,7 +35,22 @@ class MeetingController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = [
+            'name' => $request->input('name'),
+            'date' => $request->input('date'),
+            'time' => $request->input('time'),
+            'city' => $request->input('city'),
+        ];
+
+        if ($request->hasFile('pdf_info')) {
+            $data['pdf_info'] = $request->file('pdf_info')->store('meetings', 'public');
+        }
+
+        Meeting::create($data);
+
+        return redirect()
+            ->route('meetings.index')
+            ->with('success', 'Meeting creado correctamente');
     }
 
     /**
@@ -41,24 +64,61 @@ class MeetingController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Meeting $meeting)
     {
-        //
+        return view(
+            "administrator.meeting.editMeeting",
+            [
+                'meeting' => $meeting
+            ]
+        );
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Meeting $meeting)
     {
-        //
+        $data = [
+            'name' => $request->input('name'),
+            'date' => $request->input('date'),
+            'time' => $request->input('time'),
+            'city' => $request->input('city'),
+        ];
+
+        // Solo se cambia el PDF si se ha subido uno nuevo
+        if ($request->hasFile('pdf_info')) {
+            if ($meeting->pdf_info) {
+                Storage::disk('public')->delete($meeting->pdf_info);
+            }
+            $data['pdf_info'] = $request->file('pdf_info')->store('meetings', 'public');
+        }
+
+        $meeting->update($data);
+
+        return redirect()
+            ->route('meetings.index')
+            ->with('success', 'Meeting actualizado correctamente');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Meeting $meeting)
     {
-        //
+        // 1. Borrar la carpeta con todas las fotos del meeting
+        Storage::disk('public')->deleteDirectory("meetings/{$meeting->id_meet}");
+
+        // 2. Borrar el PDF, si tiene
+        if ($meeting->pdf_info) {
+            Storage::disk('public')->delete($meeting->pdf_info);
+        }
+
+        // 3. Borrar el meeting (el cascade se lleva las filas de photo_mee)
+        $meeting->delete();
+
+        return redirect()
+            ->route('meetings.index')
+            ->with('success', 'Meeting eliminado correctamente');
     }
 }
