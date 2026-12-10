@@ -4,7 +4,8 @@
 
 
 @section('content')
-<a href="{{route('administrators.create')}}"> Nuevo administrador</a>
+<h2>Administradores</h2>
+<a href="{{ route('administrators.create') }}" class="btn">Nuevo administrador</a>
 <table>
     <thead>
         <tr>
@@ -23,8 +24,10 @@
                 onsubmit="return confirm('¿Seguro que quieres eliminar a {{ $administrator->user }}?')">
                 @csrf
                 @method('DELETE')
-                <button type="submit">Eliminar</button>
+                <button type="submit" class="btn-peligro">Eliminar</button>
             </form>
+        </td>
     </tr>
     @endforeach
-    @stop
+</table>
+@stop

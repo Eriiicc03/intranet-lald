@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('titulo', 'Llista Administradors')
+@section('titulo', 'Detalle administrador')
 
 
 

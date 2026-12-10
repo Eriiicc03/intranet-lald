@@ -1,0 +1,220 @@
+/* =========================================================
+   ESTILOS DE LA INTRANET LAL-D (vista administrador)
+   Basados en la web lald.org (tema Divi):
+   - Letra de texto: Abel. Letra de títulos: Anton.
+   - Azul principal #0781c4 (enlaces y menú activo).
+   - Azul oscuro #0851a1 (footer).
+   - Texto en negro y fondo blanco.
+   ========================================================= */
+
+
+/* ---------- 1. VARIABLES DE COLOR ----------
+   Se definen una vez aquí y se usan en todo el archivo con var(--nombre).
+   Si queréis cambiar un color, solo hay que tocarlo aquí. */
+:root {
+    /* Colores sacados de lald.org */
+    --azul: #0781c4;          /* enlaces, botones y menú activo */
+    --azul-oscuro: #0851a1;   /* footer y botón al pasar el ratón */
+    --negro: #000000;         /* texto normal */
+    --blanco: #ffffff;
+
+    /* Colores de apoyo (de la paleta de LAL-D) */
+    --gris-claro: #f5f5f5;    /* fondo de la página y filas alternas */
+    --gris-borde: #e6e6e6;    /* bordes de tablas e inputs */
+    --gris-texto: #929192;    /* textos secundarios */
+    --rojo: #fe2950;          /* botón de eliminar */
+    --rojo-oscuro: #a32701;   /* botón de eliminar al pasar el ratón */
+}
+
+
+/* ---------- 2. BASE ----------
+   Estilos generales de toda la página. */
+* {
+    box-sizing: border-box;   /* el padding no suma al ancho de las cajas */
+}
+
+body {
+    margin: 0;
+    font-family: 'Abel', Arial, sans-serif;
+    font-size: 16px;
+    color: var(--negro);
+    background-color: var(--gris-claro);
+}
+
+/* Títulos con la letra Anton, igual que en lald.org */
+h1, h2, h3 {
+    font-family: 'Anton', Impact, sans-serif;
+    font-weight: normal;      /* Anton ya es gruesa de por sí */
+    color: var(--azul-oscuro);
+    letter-spacing: 0.5px;
+}
+
+a {
+    color: var(--azul);
+}
+
+
+/* ---------- 3. CABECERA Y MENÚ ----------
+   Logo a la izquierda y menú a la derecha, como en lald.org. */
+header {
+    display: flex;                    /* pone logo y menú en la misma fila */
+    justify-content: space-between;   /* uno a cada extremo */
+    align-items: center;              /* centrados en vertical */
+    padding: 10px 40px;
+    background-color: var(--blanco);
+    border-bottom: 3px solid var(--azul);
+}
+
+header .logo img {
+    height: 60px;
+}
+
+nav a {
+    margin-left: 25px;
+    color: var(--negro);
+    text-decoration: none;
+    text-transform: uppercase;        /* el menú de lald.org va en mayúsculas */
+    font-weight: bold;
+}
+
+/* Al pasar el ratón y en la página en la que estamos: azul */
+nav a:hover,
+nav a.activo {
+    color: var(--azul);
+}
+
+
+/* ---------- 4. CONTENIDO ----------
+   Caja blanca centrada donde va cada página. */
+.container {
+    max-width: 1100px;
+    margin: 30px auto;                /* "auto" centra la caja */
+    padding: 20px 30px;
+    background-color: var(--blanco);
+    border-radius: 6px;
+}
+
+
+/* ---------- 5. BOTONES ----------
+   .btn = botón azul (crear, guardar, subir)
+   .btn-peligro = botón rojo (eliminar) */
+.btn,
+input[type="submit"],
+button {
+    display: inline-block;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--azul);
+    color: var(--blanco);
+    font-family: inherit;             /* misma letra que el resto */
+    font-size: 15px;
+    text-decoration: none;            /* quita el subrayado si es un <a> */
+    cursor: pointer;                  /* manita al pasar el ratón */
+}
+
+.btn:hover,
+input[type="submit"]:hover,
+button:hover {
+    background-color: var(--azul-oscuro);
+}
+
+.btn-peligro {
+    background-color: var(--rojo);
+}
+
+.btn-peligro:hover {
+    background-color: var(--rojo-oscuro);
+}
+
+
+/* ---------- 6. TABLAS ----------
+   Para los listados (administradores, meetings, presentaciones). */
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;        /* une los bordes de las celdas */
+}
+
+th {
+    background-color: var(--azul);
+    color: var(--blanco);
+    text-align: left;
+}
+
+th,
+td {
+    padding: 10px;
+    border-bottom: 1px solid var(--gris-borde);
+}
+
+/* Filas alternas en gris para que se lean mejor */
+tbody tr:nth-child(even) {
+    background-color: var(--gris-claro);
+}
+
+/* El formulario de "Eliminar" dentro de una tabla va en la misma línea */
+td form {
+    display: inline;
+}
+
+
+/* ---------- 7. FORMULARIOS ----------
+   .campo = cada pareja de etiqueta + input. */
+.campo {
+    margin-bottom: 15px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+input[type="file"] {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 5px;
+    padding: 8px;
+    border: 1px solid var(--gris-borde);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* Borde azul en el campo en el que estás escribiendo */
+input:focus {
+    outline: none;
+    border-color: var(--azul);
+}
+
+
+/* ---------- 8. GALERÍA DE FOTOS ----------
+   Fotos de meetings y presentaciones en cuadrícula. */
+.galeria {
+    display: flex;
+    flex-wrap: wrap;                  /* si no caben, bajan a la siguiente fila */
+    gap: 15px;                        /* espacio entre fotos */
+    margin-top: 20px;
+}
+
+.galeria img {
+    display: block;
+    width: 200px;
+    height: 150px;
+    object-fit: cover;                /* recorta la foto sin deformarla */
+    border-radius: 4px;
+    margin-bottom: 5px;
+}
+
+
+/* ---------- 9. PIE DE PÁGINA ----------
+   Azul oscuro con texto blanco, como el footer de lald.org. */
+footer {
+    padding: 20px;
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+    text-align: center;
+}

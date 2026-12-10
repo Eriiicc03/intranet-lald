@@ -12,15 +12,15 @@
     @error('photos.*') <p>{{ $message }}</p> @enderror
 </form>
 
-<div style="display:flex; flex-wrap:wrap; gap:1rem;">
+<div class="galeria">
     @forelse ($photos as $photo)
     <div>
-        <img src="{{ asset('storage/' . $photo->path) }}" width="200">
+        <img src="{{ asset('storage/' . $photo->path) }}">
         <form action="{{ route('photos.destroy', $photo) }}" method="POST"
             onsubmit="return confirm('¿Seguro que quieres eliminar la imagen?')">
             @csrf
             @method('DELETE')
-            <button type="submit">Eliminar</button>
+            <button type="submit" class="btn-peligro">Eliminar</button>
         </form>
     </div>
     @empty

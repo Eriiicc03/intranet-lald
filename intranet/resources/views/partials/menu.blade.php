@@ -1,5 +1,7 @@
+{{-- request()->routeIs('meetings.*') es true si estamos en cualquier página de meetings.
+     Así se añade la clase "activo" al enlace y se pinta en azul. --}}
 <nav>
-    <a href="{{route('administrators.index')}}">Gestion administracion</a>
-    <a href="{{route('meetings.index')}}">Gestion Meetings</a>
-    <a href="{{route('presentations.index')}}">Gestion Presentacions</a>
+    <a href="{{ route('administrators.index') }}" class="{{ request()->routeIs('administrators.*') ? 'activo' : '' }}">Gestion administracion</a>
+    <a href="{{ route('meetings.index') }}" class="{{ request()->routeIs('meetings.*') ? 'activo' : '' }}">Gestion Meetings</a>
+    <a href="{{ route('presentations.index') }}" class="{{ request()->routeIs('presentations.*') ? 'activo' : '' }}">Gestion Presentacions</a>
 </nav>

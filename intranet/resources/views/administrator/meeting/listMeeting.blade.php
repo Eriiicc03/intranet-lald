@@ -2,7 +2,8 @@
 @section('titulo', 'Llista Meetings')
 
 @section('content')
-<a href="{{route('meetings.create')}}">Nuevo Meeting</a>
+<h2>Meetings</h2>
+<a href="{{ route('meetings.create') }}" class="btn">Nuevo Meeting</a>
 <table>
     <thead>
         <tr>
@@ -36,7 +37,7 @@
                 onsubmit="return confirm('¿Seguro que quieres eliminar {{ $meeting->name }}?')">
                 @csrf
                 @method('DELETE')
-                <button type="submit">Eliminar</button>
+                <button type="submit" class="btn-peligro">Eliminar</button>
             </form>
         </td>
     </tr>

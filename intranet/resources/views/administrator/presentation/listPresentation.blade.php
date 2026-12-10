@@ -2,7 +2,8 @@
 @section('titulo', 'Llista Presentacions')
 
 @section('content')
-<a href="{{route('presentations.create')}}">Nueva Presentacion</a>
+<h2>Presentaciones</h2>
+<a href="{{ route('presentations.create') }}" class="btn">Nueva Presentacion</a>
 <table>
     <thead>
         <tr>
@@ -42,7 +43,7 @@
                 onsubmit="return confirm('¿Seguro que quieres eliminar {{ $presentation->speaker }}?')">
                 @csrf
                 @method('DELETE')
-                <button type="submit">Eliminar</button>
+                <button type="submit" class="btn-peligro">Eliminar</button>
             </form>
         </td>
 
