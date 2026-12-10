@@ -14,7 +14,7 @@ class AdministratorController extends Controller
     {
         $administrators = Administrator::get();
         return view(
-            'administrator.listAdministrador',
+            'administrator.administrator.listAdministrador',
             [
                 'administrators' => $administrators
             ]
@@ -26,7 +26,7 @@ class AdministratorController extends Controller
      */
     public function create()
     {
-        return view('administrator.formAdministrator');
+        return view('administrator.administrator.formAdministrator');
     }
 
     /**
@@ -51,7 +51,7 @@ class AdministratorController extends Controller
      */
     public function show(Administrator $administrator)
     {
-        return view('administrator.showAdministrator', [
+        return view('administrator.administrator.showAdministrator', [
             'administrator' => $administrator
         ]);
     }
@@ -63,7 +63,7 @@ class AdministratorController extends Controller
     public function edit(Administrator $administrator)
     {
         return view(
-            "administrator.editAdministrator",
+            "administrator.administrator.editAdministrator",
             [
                 'administrator' => $administrator
             ]

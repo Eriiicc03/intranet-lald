@@ -12,7 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // En el servidor (Coolify) la app va detrás de un proxy que pone el HTTPS.
+        // Confiar en el proxy hace que asset() y route() generen URLs https://
+        // (si no, el navegador bloquea el CSS por "contenido mixto").
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
