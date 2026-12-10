@@ -1,0 +1,45 @@
+@extends('layouts.app')
+@section('titulo', 'Llista Meetings')
+
+@section('content')
+<a href="{{route('meetings.create')}}">Nuevo Meeting</a>
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Ciudad</th>
+            <th>PDF</th>
+            <th></th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    @foreach ($meetings as $meeting)
+    <tr>
+        <td>{{$meeting->name}}</td>
+        <td>{{$meeting->date}}</td>
+        <td>{{$meeting->time}}</td>
+        <td>{{$meeting->city}}</td>
+        <td>
+            @if ($meeting->pdf_info)
+            <a href="{{ asset('storage/' . $meeting->pdf_info) }}" download>Descargar PDF</a>
+            @else
+            —
+            @endif
+        </td>
+        <td><a href="{{ route('meetings.edit', $meeting) }}">Editar</a></td>
+        <td><a href="{{ route('meetings.photos.index', $meeting) }}">Fotos ({{ $meeting->photo_mees_count }})</a></td>
+        <td>
+            <form action="{{ route('meetings.destroy', $meeting) }}" method="POST"
+                onsubmit="return confirm('¿Seguro que quieres eliminar {{ $meeting->name }}?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit">Eliminar</button>
+            </form>
+        </td>
+    </tr>
+    @endforeach
+</table>
+@stop

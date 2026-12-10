@@ -14,7 +14,7 @@ class AdministratorController extends Controller
     {
         $administrators = Administrator::get();
         return view(
-            'administrator.listaAdministrador',
+            'administrator.listAdministrador',
             [
                 'administrators' => $administrators
             ]
@@ -35,11 +35,15 @@ class AdministratorController extends Controller
     public function store(Request $request)
     {
 
+        // La contraseña se hashea sola por el cast 'hashed' del modelo
         Administrator::create([
-            'user' => request('user'),
-            'password' => request('password')
+            'user' => $request->input('user'),
+            'password' => $request->input('password'),
         ]);
-        return redirect()->route('administrators.index');
+
+        return redirect()
+            ->route('administrators.index')
+            ->with('success', 'Administrador creado correctamente');
     }
 
     /**
@@ -56,24 +60,44 @@ class AdministratorController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Administrator $administrator)
     {
-        //
+        return view(
+            "administrator.editAdministrator",
+            [
+                'administrator' => $administrator
+            ]
+        );
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Administrator $administrator)
     {
-        //
+        $administrator->user = $request->input('user');
+
+        // Solo se cambia la contraseña si se ha escrito una nueva
+        if ($request->filled('password')) {
+            $administrator->password = $request->input('password');
+        }
+
+        $administrator->save();
+
+        return redirect()
+            ->route('administrators.index')
+            ->with('success', 'Administrador actualizado correctamente');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Administrator $administrator)
     {
-        //
+        $administrator->delete();
+
+        return redirect()
+            ->route('administrators.index')
+            ->with('success', 'Administrador eliminado correctamente');
     }
 }
