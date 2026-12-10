@@ -25,6 +25,16 @@ class Request extends Model
         return $this->belongsTo(Service::class, 'id_service', 'id_service');
     }
 
+    public function getStatusLabelAttribute(): string
+    {
+        return match ($this->status) {
+            'pending' => 'Pendiente',
+            'accepted' => 'Tramitada al profesional',
+            'rejected' => 'Cerrada',
+            default => $this->status,
+        };
+    }
+
     protected function setKeysForSaveQuery($query)
     {
         return $query

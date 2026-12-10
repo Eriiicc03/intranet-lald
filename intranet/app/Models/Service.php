@@ -17,4 +17,14 @@ class Service extends Model
     {
         return $this->hasMany(Request::class, 'id_service', 'id_service');
     }
+
+    public function getTypeLabelAttribute(): string
+    {
+        return match ($this->type) {
+            'psychological_support' => 'Soporte psicológico',
+            'social_support' => 'Soporte social',
+            'clinical_advice' => 'Asesoramiento clínico',
+            default => $this->type,
+        };
+    }
 }

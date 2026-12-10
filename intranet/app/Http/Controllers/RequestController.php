@@ -2,63 +2,62 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Request as FamilyRequest;
+use App\Models\Service;
 use Illuminate\Http\Request;
 
 class RequestController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $requests = FamilyRequest::with(['family.user', 'service'])
+            ->orderByRaw("FIELD(status, 'pending', 'accepted', 'rejected')")
+            ->get();
+
+        return view('request.listRequest', [
+            'requests' => $requests,
+        ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $service = Service::firstOrCreate([
+            'type' => $request->input('type'),
+        ]);
+
+        FamilyRequest::updateOrCreate(
+            [
+                'user_id' => $request->input('user_id'),
+                'id_service' => $service->id_service,
+            ],
+            [
+                'status' => 'pending',
+                'observations' => $request->input('observations'),
+            ]
+        );
+
+        return back();
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        //
+        $solicitud = FamilyRequest::where('user_id', $id)
+            ->where('id_service', $request->input('id_service'))
+            ->firstOrFail();
+
+        $solicitud->update([
+            'status' => $request->input('status'),
+        ]);
+
+        return back();
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(Request $request, string $id)
     {
-        //
+        FamilyRequest::where('user_id', $id)
+            ->where('id_service', $request->input('id_service'))
+            ->delete();
+
+        return back();
     }
 }
