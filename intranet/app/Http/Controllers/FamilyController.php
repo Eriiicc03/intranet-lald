@@ -64,7 +64,7 @@ class FamilyController extends Controller
 
     public function show(string $id)
     {
-        $family = Family::with(['user', 'patients'])->findOrFail($id);
+        $family = Family::with(['user', 'patients', 'requests.service'])->findOrFail($id);
 
         return view('family.showFamily', [
             'family' => $family
