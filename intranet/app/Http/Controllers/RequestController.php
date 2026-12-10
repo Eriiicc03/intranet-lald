@@ -14,7 +14,7 @@ class RequestController extends Controller
             ->orderByRaw("FIELD(status, 'pending', 'accepted', 'rejected')")
             ->get();
 
-        return view('request.listRequest', [
+        return view('administrator.request.listRequest', [
             'requests' => $requests,
         ]);
     }

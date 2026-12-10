@@ -14,14 +14,14 @@ class FamilyController extends Controller
     {
         $families = Family::with('user')->get();
 
-        return view('family.listFamily', [
+        return view('administrator.family.listFamily', [
             'families' => $families
         ]);
     }
 
     public function create()
     {
-        return view('family.formFamily');
+        return view('administrator.family.formFamily');
     }
 
     public function store(Request $request)
@@ -66,7 +66,7 @@ class FamilyController extends Controller
     {
         $family = Family::with(['user', 'patients', 'requests.service'])->findOrFail($id);
 
-        return view('family.showFamily', [
+        return view('administrator.family.showFamily', [
             'family' => $family
         ]);
     }
@@ -75,7 +75,7 @@ class FamilyController extends Controller
     {
         $family = Family::with(['user', 'patients'])->findOrFail($id);
 
-        return view('family.formFamily', [
+        return view('administrator.family.formFamily', [
             'family' => $family
         ]);
     }
