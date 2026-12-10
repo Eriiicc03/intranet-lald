@@ -127,6 +127,27 @@ button:hover {
     background-color: var(--rojo-oscuro);
 }
 
+/* .btn-secundario = botón gris (cancelar) */
+.btn-secundario {
+    background-color: var(--gris-texto);
+}
+
+.btn-secundario:hover {
+    background-color: var(--negro);
+}
+
+/* .botones = fila de botones con espacio entre ellos */
+.botones {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* .en-linea = formulario que se queda en la misma fila (p. ej. "Eliminar") */
+.en-linea {
+    display: inline;
+}
+
 
 /* ---------- 6. TABLAS ----------
    Para los listados (administradores, meetings, presentaciones). */
@@ -170,10 +191,13 @@ label {
 }
 
 input[type="text"],
+input[type="email"],
 input[type="password"],
 input[type="date"],
 input[type="time"],
-input[type="file"] {
+input[type="file"],
+select,
+textarea {
     width: 100%;
     max-width: 400px;
     margin-top: 5px;
@@ -185,13 +209,41 @@ input[type="file"] {
 }
 
 /* Borde azul en el campo en el que estás escribiendo */
-input:focus {
+input:focus,
+select:focus,
+textarea:focus {
     outline: none;
     border-color: var(--azul);
 }
 
 
-/* ---------- 8. GALERÍA DE FOTOS ----------
+/* Las casillas (checkbox) con un poco de espacio entre ellas */
+input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+label + label {
+    margin-left: 20px;
+}
+
+
+/* ---------- 8. VENTANAS EMERGENTES (<dialog>) ----------
+   Las usa Bjorn para añadir pacientes y solicitar servicios. */
+dialog {
+    width: 450px;
+    padding: 25px;
+    border: none;
+    border-radius: 6px;
+    border-top: 5px solid var(--azul);
+}
+
+/* Fondo oscuro detrás de la ventana */
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+
+/* ---------- 9. GALERÍA DE FOTOS ----------
    Fotos de meetings y presentaciones en cuadrícula. */
 .galeria {
     display: flex;
@@ -210,7 +262,7 @@ input:focus {
 }
 
 
-/* ---------- 9. PIE DE PÁGINA ----------
+/* ---------- 10. PIE DE PÁGINA ----------
    Azul oscuro con texto blanco, como el footer de lald.org. */
 footer {
     padding: 20px;

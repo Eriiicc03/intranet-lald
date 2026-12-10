@@ -3,7 +3,8 @@
 @section('titulo', 'Mostra Familia')
 
 @section('content')
-<a href="{{ route('families.index') }}">Mostrar familias</a>
+<a href="{{ route('families.index') }}">← Volver a familias</a>
+<h2>{{ $family->user->name }}</h2>
 
 <table>
     <tr>
@@ -45,11 +46,11 @@
                         — {{ $req->observations }}
                     @endif
 
-                    <form action="{{ route('requests.destroy', $family->user_id) }}" method="POST" style="display:inline;">
+                    <form action="{{ route('requests.destroy', $family->user_id) }}" method="POST">
                         @csrf
                         @method('DELETE')
                         <input type="hidden" name="id_service" value="{{ $req->id_service }}">
-                        <button type="submit" onclick="return confirm('¿Quitar esta solicitud?')">Quitar</button>
+                        <button type="submit" class="btn-peligro" onclick="return confirm('¿Quitar esta solicitud?')">Quitar</button>
                     </form>
                 </div>
             @empty
@@ -59,14 +60,14 @@
     </tr>
 </table>
 
-<a href="{{ route('families.edit', $family->user_id) }}">
-    <button type="button">Editar</button>
-</a>
+{{-- Botones de acciones de la familia, en una fila --}}
+<div class="botones">
+<a href="{{ route('families.edit', $family->user_id) }}" class="btn">Editar</a>
 
-<form action="{{ route('families.destroy', $family->user_id) }}" method="POST" style="display:inline;">
+<form action="{{ route('families.destroy', $family->user_id) }}" method="POST" class="en-linea">
     @csrf
     @method('DELETE')
-    <button type="submit" onclick="return confirm('¿Seguro que quieres eliminar esta familia?')">
+    <button type="submit" class="btn-peligro" onclick="return confirm('¿Seguro que quieres eliminar esta familia?')">
         Eliminar
     </button>
 </form>
@@ -74,6 +75,7 @@
 <button type="button" onclick="document.getElementById('modal-servicio').showModal()">
     Solicitar servicio
 </button>
+</div>
 
 <dialog id="modal-servicio">
     <h3>Solicitar servicio</h3>
@@ -82,7 +84,7 @@
         @csrf
         <input type="hidden" name="user_id" value="{{ $family->user_id }}">
 
-        <div>
+        <div class="campo">
             <label for="type">Servicio:</label>
             <select id="type" name="type" required>
                 <option value="">Selecciona una opción...</option>
@@ -92,14 +94,14 @@
             </select>
         </div>
 
-        <div style="margin-top: 8px;">
+        <div class="campo">
             <label for="observations">Observaciones:</label><br>
             <textarea id="observations" name="observations" rows="3" cols="35" placeholder="Añade observaciones..."></textarea>
         </div>
 
-        <div style="margin-top: 12px;">
+        <div class="botones">
             <button type="submit">Confirmar</button>
-            <button type="button" onclick="document.getElementById('modal-servicio').close()">Cancelar</button>
+            <button type="button" class="btn-secundario" onclick="document.getElementById('modal-servicio').close()">Cancelar</button>
         </div>
     </form>
 </dialog>

@@ -3,7 +3,8 @@
 @section('titulo', 'Gestión de Familias')
 
 @section('content')
-<a href="{{ route('families.create') }}">Nueva familia</a>
+<h2>Familias</h2>
+<a href="{{ route('families.create') }}" class="btn">Nueva familia</a>
 
 <table>
     <thead>
@@ -21,13 +22,9 @@
                 <td>{{ $family->user->email }}</td>
                 <td>{{ $family->address }}</td>
                 <td>
-                    <a href="{{ route('families.show', $family->user_id) }}">
-                        <button type="button">Info</button>
-                    </a>
+                    <a href="{{ route('families.show', $family->user_id) }}">Info</a>
 
-                    <a href="{{ route('families.edit', $family->user_id) }}">
-                        <button type="button">Editar</button>
-                    </a>
+                    <a href="{{ route('families.edit', $family->user_id) }}">Editar</a>
 
                     <button type="button"
                             data-id="{{ $family->user_id }}"
@@ -36,10 +33,10 @@
                         Solicitar Servei
                     </button>
 
-                    <form action="{{ route('families.destroy', $family->user_id) }}" method="POST" style="display:inline;">
+                    <form action="{{ route('families.destroy', $family->user_id) }}" method="POST">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" onclick="return confirm('¿Seguro que quieres eliminar esta familia?')">
+                        <button type="submit" class="btn-peligro" onclick="return confirm('¿Seguro que quieres eliminar esta familia?')">
                             Eliminar
                         </button>
                     </form>
@@ -56,7 +53,7 @@
         @csrf
         <input type="hidden" id="modal-user-id" name="user_id" value="">
 
-        <div>
+        <div class="campo">
             <label for="type">Servicio:</label>
             <select id="type" name="type" required>
                 <option value="">Selecciona una opción...</option>
@@ -66,14 +63,14 @@
             </select>
         </div>
 
-        <div style="margin-top: 8px;">
+        <div class="campo">
             <label for="observations">Observaciones:</label><br>
             <textarea id="observations" name="observations" rows="3" cols="35" placeholder="Añade observaciones..."></textarea>
         </div>
 
-        <div style="margin-top: 12px;">
+        <div class="botones">
             <button type="submit">Confirmar</button>
-            <button type="button" onclick="document.getElementById('modal-servicio').close()">Cancelar</button>
+            <button type="button" class="btn-secundario" onclick="document.getElementById('modal-servicio').close()">Cancelar</button>
         </div>
     </form>
 </dialog>

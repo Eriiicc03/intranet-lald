@@ -3,6 +3,7 @@
 @section('titulo', 'Gestión de Solicitudes')
 
 @section('content')
+<h2>Solicitudes</h2>
 <table>
     <thead>
         <tr>
@@ -43,11 +44,11 @@
                     </form>
                 </td>
                 <td>
-                    <form action="{{ route('requests.destroy', $req->user_id) }}" method="POST" style="display:inline;">
+                    <form action="{{ route('requests.destroy', $req->user_id) }}" method="POST">
                         @csrf
                         @method('DELETE')
                         <input type="hidden" name="id_service" value="{{ $req->id_service }}">
-                        <button type="submit" onclick="return confirm('¿Eliminar esta solicitud?')">
+                        <button type="submit" class="btn-peligro" onclick="return confirm('¿Eliminar esta solicitud?')">
                             Eliminar
                         </button>
                     </form>
