@@ -25,7 +25,8 @@ Route::redirect('/', '/admin/administrators')->name('app');
 // route('meetings.index') sigue funcionando igual en las vistas.
 // Así, cuando se haga la parte del usuario, sus rutas no chocarán con estas.
 Route::prefix('admin')->group(function () {
-    Route::resource('users', UserController::class);
+    //Activar o desactivar un usuario (médico o familia)
+    Route::patch('users/{user}/active', [UserController::class, 'toggleActive'])->name('users.active');
     Route::resource('administrators', AdministratorController::class);
     Route::resource('medics', MedicController::class);
     Route::resource('families', FamilyController::class);

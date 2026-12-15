@@ -11,7 +11,9 @@
         <tr>
             <th>Nombre</th>
             <th>Email</th>
-            <th>Dirección</th>
+            <th>Población</th>
+            <th>Fotos</th>
+            <th>Estado</th>
             <th>Acciones</th>
         </tr>
     </thead>
@@ -21,10 +23,17 @@
                 <td>{{ $family->user->name }}</td>
                 <td>{{ $family->user->email }}</td>
                 <td>{{ $family->address }}</td>
+                {{-- Consentimiento para salir en fotos: el admin lo mira antes de subir una foto --}}
+                <td>{{ $family->photo_consent ? 'Sí' : 'No' }}</td>
+                <td>
+                    <span class="etiqueta {{ $family->user->active ? 'etiqueta-si' : '' }}">{{ $family->user->active ? 'Activa' : 'Desactivada' }}</span>
+                </td>
                 <td>
                     <a href="{{ route('families.show', $family->user_id) }}">Info</a>
 
                     <a href="{{ route('families.edit', $family->user_id) }}">Editar</a>
+
+                    @include('partials.botonActivo', ['user' => $family->user])
 
                     <button type="button"
                             data-id="{{ $family->user_id }}"

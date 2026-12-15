@@ -16,8 +16,33 @@
         <td>{{ $family->user->name }}</td>
     </tr>
     <tr>
-        <th>Dirección</th>
+        <th>Correo electrónico</th>
+        <td>{{ $family->user->email }}</td>
+    </tr>
+    <tr>
+        <th>Teléfono</th>
+        <td>{{ $family->user->phone }}</td>
+    </tr>
+    <tr>
+        <th>Población</th>
         <td>{{ $family->address }}</td>
+    </tr>
+    {{-- Consentimientos: el administrador los consulta antes de subir fotos o escribir por WhatsApp --}}
+    <tr>
+        <th>Consentimiento de fotos</th>
+        <td>{{ $family->photo_consent ? 'Sí' : 'No' }}</td>
+    </tr>
+    <tr>
+        <th>Consentimiento WhatsApp</th>
+        <td>{{ $family->whatsapp_consent ? 'Sí' : 'No' }}</td>
+    </tr>
+    <tr>
+        <th>Consentimiento tratamiento de datos</th>
+        <td>{{ $family->data_consent ? 'Sí' : 'No' }}</td>
+    </tr>
+    <tr>
+        <th>Estado</th>
+        <td>{{ $family->user->active ? 'Activa' : 'Desactivada' }}</td>
     </tr>
     <tr>
         <th>Creado</th>

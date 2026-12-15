@@ -13,6 +13,7 @@
             <th>Teléfono</th>
             <th>Hospital</th>
             <th>Comité de Expertos</th>
+            <th>Estado</th>
             <th>Acciones</th>
         </tr>
     </thead>
@@ -32,7 +33,11 @@
                 @endif
             </td>
             <td>
+                <span class="etiqueta {{ $medic->user->active ? 'etiqueta-si' : '' }}">{{ $medic->user->active ? 'Activo' : 'Desactivado' }}</span>
+            </td>
+            <td>
                 <a href="{{ route('medics.show', $medic) }}">Info</a>
+                @include('partials.botonActivo', ['user' => $medic->user])
                 <a href="{{ route('medics.edit', $medic) }}">Editar</a>
                 <form action="{{ route('medics.destroy', $medic) }}" method="POST"
                     class="form-eliminar" data-mensaje="¿Seguro que quieres eliminar a {{ $medic->user->name }}?">
@@ -44,7 +49,7 @@
         </tr>
         @empty
         <tr>
-            <td colspan="6">Todavía no hay médicos.</td>
+            <td colspan="7">Todavía no hay médicos.</td>
         </tr>
         @endforelse
     </tbody>
