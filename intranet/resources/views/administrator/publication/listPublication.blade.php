@@ -9,7 +9,8 @@
 <form action="{{ route('publications.index') }}" method="GET" class="filtros">
     <div>
         <label for="q">Buscar</label><br>
-        <input type="text" id="q" name="q" value="{{ request('q') }}" placeholder="Título, investigador o revista">
+        <input type="text" id="q" name="q" value="{{ request('q') }}" placeholder="Título, investigador o revista"
+            data-filtrar-tabla="tabla-publicaciones">
     </div>
     <div>
         <label for="year">Año</label><br>
@@ -33,7 +34,7 @@
     <a href="{{ route('publications.index') }}">Quitar filtros</a>
 </form>
 
-<table>
+<table id="tabla-publicaciones">
     <thead>
         <tr>
             {{-- Casilla para marcar todas (la maneja app.js) --}}

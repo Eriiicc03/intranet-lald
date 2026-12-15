@@ -26,7 +26,7 @@
                 {{-- Consentimiento para salir en fotos: el admin lo mira antes de subir una foto --}}
                 <td>{{ $family->photo_consent ? 'Sí' : 'No' }}</td>
                 <td>
-                    <span class="etiqueta {{ $family->user->active ? 'etiqueta-si' : '' }}">{{ $family->user->active ? 'Activa' : 'Desactivada' }}</span>
+                    <span class="etiqueta estado-usuario {{ $family->user->active ? 'etiqueta-si' : '' }}">{{ $family->user->active ? 'Activo' : 'Desactivado' }}</span>
                 </td>
                 <td>
                     <a href="{{ route('families.show', $family->user_id) }}">Info</a>

@@ -33,7 +33,7 @@
                 @endif
             </td>
             <td>
-                <span class="etiqueta {{ $medic->user->active ? 'etiqueta-si' : '' }}">{{ $medic->user->active ? 'Activo' : 'Desactivado' }}</span>
+                <span class="etiqueta estado-usuario {{ $medic->user->active ? 'etiqueta-si' : '' }}">{{ $medic->user->active ? 'Activo' : 'Desactivado' }}</span>
             </td>
             <td>
                 <a href="{{ route('medics.show', $medic) }}">Info</a>

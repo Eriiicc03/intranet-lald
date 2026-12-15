@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{-- Token CSRF por si algún script lo necesita (fetch ya lo coge del formulario) --}}
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     {{-- Cada vista pone su título con @section('titulo', '...') --}}
     <title>@yield('titulo', 'LAL-D Intranet')</title>
 
@@ -20,6 +22,9 @@
 </head>
 
 <body>
+    {{-- Enlace para saltar el menú con el teclado (accesibilidad). Solo se ve al pulsar Tab --}}
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+
     @include('partials.header')
 
     {{-- Mensaje de éxito o error que manda el controlador con ->with().
@@ -30,12 +35,12 @@
         <div id="mensaje-flash" data-tipo="error" data-texto="{{ session('error') }}"></div>
     @endif
 
-    <div class="container">
+    <main class="container" id="contenido">
         {{-- Caja con los errores de validación (si hay) --}}
         @include('partials.errores')
 
         @yield('content')
-    </div>
+    </main>
 
     @include('partials.footer')
 </body>

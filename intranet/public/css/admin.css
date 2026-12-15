@@ -242,6 +242,18 @@ textarea:focus {
 }
 
 
+/* Campo con error (lo pone app.js) y su mensaje rojo debajo */
+.campo-error {
+    border-color: var(--rojo) !important;
+}
+
+.error-campo {
+    display: block;
+    margin-top: 4px;
+    color: var(--rojo-oscuro);
+    font-size: 14px;
+}
+
 /* Las casillas (checkbox) con un poco de espacio entre ellas */
 input[type="checkbox"] {
     margin-right: 5px;
@@ -389,4 +401,87 @@ footer {
     background-color: var(--azul-oscuro);
     color: var(--blanco);
     text-align: center;
+}
+
+
+/* ---------- 12. ACCESIBILIDAD ----------
+   Que se vea bien dónde está el foco al moverse con el teclado (tecla Tab). */
+a:focus-visible,
+button:focus-visible,
+input[type="submit"]:focus-visible,
+input[type="checkbox"]:focus-visible {
+    outline: 3px solid var(--azul-oscuro);
+    outline-offset: 2px;
+}
+
+/* Enlace "Saltar al contenido": escondido fuera de la pantalla hasta que recibe el foco */
+.saltar {
+    position: absolute;
+    left: -9999px;
+}
+
+.saltar:focus {
+    left: 10px;
+    top: 10px;
+    z-index: 10;
+    padding: 8px 12px;
+    background-color: var(--blanco);
+}
+
+
+/* ---------- 13. RESPONSIVE (MÓVIL Y TABLET) ----------
+   @media aplica estos estilos solo si la pantalla mide 800px o menos. */
+@media (max-width: 800px) {
+    /* Logo arriba y menú debajo, centrados */
+    header {
+        flex-direction: column;
+        padding: 10px 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;              /* los enlaces bajan de línea si no caben */
+        justify-content: center;
+        gap: 8px 15px;
+        margin-top: 10px;
+    }
+
+    nav a,
+    .btn-salir {
+        margin-left: 0;
+    }
+
+    /* Menos margen alrededor del contenido */
+    .container {
+        margin: 15px 10px;
+        padding: 15px;
+    }
+
+    /* Las tablas anchas se pueden desplazar de lado en vez de romper la página */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    /* Los botones de una fila pasan a la siguiente si no caben */
+    .botones {
+        flex-wrap: wrap;
+    }
+
+    /* Las ventanas emergentes ocupan casi todo el ancho */
+    dialog {
+        width: 95%;
+    }
+
+    .galeria img {
+        width: 140px;
+        height: 105px;
+    }
+
+    label + label {
+        display: block;               /* casillas una debajo de otra */
+        margin-left: 0;
+        margin-top: 8px;
+    }
 }

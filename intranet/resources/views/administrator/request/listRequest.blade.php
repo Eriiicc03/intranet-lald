@@ -42,7 +42,8 @@
                     <form action="{{ route('requests.update', $req->id) }}" method="POST">
                         @csrf
                         @method('PUT')
-                        <select name="status" onchange="this.form.submit()" aria-label="Estado de la solicitud">
+                        {{-- cambiar-estado: app.js lo guarda con fetch sin recargar la página --}}
+                        <select name="status" class="cambiar-estado" aria-label="Estado de la solicitud">
                             @foreach ($statuses as $valor => $texto)
                                 <option value="{{ $valor }}" @selected($req->status === $valor)>{{ $texto }}</option>
                             @endforeach
