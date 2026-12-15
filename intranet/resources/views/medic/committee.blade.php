@@ -5,15 +5,9 @@
 <h2>Comité de Expertos</h2>
 @include('medic.subnav')
 
-
 @if (!$esMiembro)
     {{-- El médico no es del Comité: ve que el apartado existe, pero no el contenido --}}
-    <div class="aviso">
-        <h3>Documentación reservada</h3>
-        <p>La documentación de las presentaciones médicas está reservada a los miembros del Comité de Expertos de LAL-D.</p>
-        <p>¿Te gustaría formar parte del Comité? Ponte en contacto con la asociación y te informaremos.
-           <a href="https://lald.org/" target="_blank" rel="noopener">lald.org</a></p>
-    </div>
+    @include('medic.reservado')
 @else
     <p>Presentaciones médicas con su documentación (presentación, acta, orden del día) y fotografías.</p>
 

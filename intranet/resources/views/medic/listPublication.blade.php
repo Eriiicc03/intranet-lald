@@ -5,6 +5,10 @@
 <h2>Publicaciones científicas</h2>
 @include('medic.subnav')
 
+@if (!$esMiembro)
+    {{-- El médico no es del Comité: ve que el apartado existe, pero no las publicaciones --}}
+    @include('medic.reservado')
+@else
 <p>Publicaciones de interés sobre LAL-D seleccionadas por la asociación.</p>
 
 {{-- Filtros: formulario GET, igual que en el panel del administrador.
@@ -61,4 +65,5 @@
         @endforelse
     </tbody>
 </table>
+@endif
 @endsection
