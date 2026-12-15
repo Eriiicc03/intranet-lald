@@ -14,10 +14,21 @@
 
     {{-- Hoja de estilos de la intranet (public/css/admin.css) --}}
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+
+    {{-- Librerías de JavaScript (GLightbox y SweetAlert2), ver resources/js/app.js --}}
+    @vite(['resources/js/app.js'])
 </head>
 
 <body>
     @include('partials.header')
+
+    {{-- Mensaje de éxito o error que manda el controlador con ->with().
+         No se ve: app.js lo lee y lo enseña con SweetAlert2 --}}
+    @if (session('success'))
+        <div id="mensaje-flash" data-tipo="success" data-texto="{{ session('success') }}"></div>
+    @elseif (session('error'))
+        <div id="mensaje-flash" data-tipo="error" data-texto="{{ session('error') }}"></div>
+    @endif
 
     <div class="container">
         @yield('content')
