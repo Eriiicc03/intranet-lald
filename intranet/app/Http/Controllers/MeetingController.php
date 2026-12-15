@@ -35,11 +35,14 @@ class MeetingController extends Controller
      */
     public function store(Request $request)
     {
+        $this->validar($request);
+
         $data = [
             'name' => $request->input('name'),
             'date' => $request->input('date'),
             'time' => $request->input('time'),
             'city' => $request->input('city'),
+            'description' => $request->input('description'),
         ];
 
         if ($request->hasFile('pdf_info')) {
@@ -79,11 +82,14 @@ class MeetingController extends Controller
      */
     public function update(Request $request, Meeting $meeting)
     {
+        $this->validar($request);
+
         $data = [
             'name' => $request->input('name'),
             'date' => $request->input('date'),
             'time' => $request->input('time'),
             'city' => $request->input('city'),
+            'description' => $request->input('description'),
         ];
 
         // Solo se cambia el PDF si se ha subido uno nuevo
@@ -120,5 +126,20 @@ class MeetingController extends Controller
         return redirect()
             ->route('meetings.index')
             ->with('success', 'Meeting eliminado correctamente');
+    }
+
+    /**
+     * Reglas de validación comunes a store() y update().
+     */
+    private function validar(Request $request): void
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'date' => 'required|date',
+            'time' => 'required',
+            'city' => 'required|string|max:255',
+            'description' => 'nullable|string|max:5000',
+            'pdf_info' => 'nullable|file|mimes:pdf|max:20480',
+        ]);
     }
 }
