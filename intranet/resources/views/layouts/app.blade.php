@@ -31,6 +31,9 @@
     @endif
 
     <div class="container">
+        {{-- Caja con los errores de validación (si hay) --}}
+        @include('partials.errores')
+
         @yield('content')
     </div>
 

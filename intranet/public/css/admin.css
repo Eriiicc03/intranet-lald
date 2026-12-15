@@ -267,7 +267,43 @@ dialog::backdrop {
 }
 
 
-/* ---------- 10. PIE DE PÁGINA ----------
+/* ---------- 10. MENSAJES Y ETIQUETAS ----------
+   .alerta-error = caja roja con los errores de validación (partials/errores).
+   .aviso = caja azul con un mensaje informativo.
+   .etiqueta = cajita pequeña de color para estados (Sí/No, Pendiente...). */
+.alerta-error {
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    border-left: 5px solid var(--rojo);
+    background-color: #ffe9ed;        /* rojo muy clarito */
+}
+
+.alerta-error ul {
+    margin: 5px 0 0;
+}
+
+.aviso {
+    margin: 20px 0;
+    padding: 15px 20px;
+    border-left: 5px solid var(--azul);
+    background-color: #e8f4fb;        /* azul muy clarito */
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    background-color: var(--gris-borde);
+    font-size: 14px;
+}
+
+.etiqueta-si {
+    background-color: var(--azul);
+    color: var(--blanco);
+}
+
+
+/* ---------- 11. PIE DE PÁGINA ----------
    Azul oscuro con texto blanco, como el footer de lald.org. */
 footer {
     padding: 20px;
