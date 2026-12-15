@@ -11,6 +11,7 @@ use App\Http\Controllers\{
     FamilyController,
     MedicController,
     MeetingController,
+    PasswordResetController,
     PatientController,
     PhotoMeeController,
     PhotoPreController,
@@ -43,6 +44,12 @@ Route::middleware('guest:web,admin')->group(function () {
     Route::get('login', [AuthController::class, 'showLogin'])->name('login');
     // throttle:5,1 = máximo 5 intentos por minuto, para frenar a quien pruebe contraseñas
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+
+    // Recuperar la contraseña por correo
+    Route::get('forgot-password', [PasswordResetController::class, 'showForgot'])->name('password.request');
+    Route::post('forgot-password', [PasswordResetController::class, 'sendLink'])->middleware('throttle:5,1')->name('password.email');
+    Route::get('reset-password/{token}', [PasswordResetController::class, 'showReset'])->name('password.reset');
+    Route::post('reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
 });
 
 Route::post('logout', [AuthController::class, 'logout'])->name('logout');

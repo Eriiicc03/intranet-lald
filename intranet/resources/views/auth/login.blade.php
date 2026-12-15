@@ -18,5 +18,7 @@
         </div>
         <input type="submit" value="Entrar">
     </form>
+
+    <p><a href="{{ route('password.request') }}">¿Has olvidado la contraseña?</a></p>
 </div>
 @endsection
