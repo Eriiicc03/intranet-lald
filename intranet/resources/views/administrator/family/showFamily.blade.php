@@ -16,8 +16,33 @@
         <td>{{ $family->user->name }}</td>
     </tr>
     <tr>
-        <th>Dirección</th>
+        <th>Correo electrónico</th>
+        <td>{{ $family->user->email }}</td>
+    </tr>
+    <tr>
+        <th>Teléfono</th>
+        <td>{{ $family->user->phone }}</td>
+    </tr>
+    <tr>
+        <th>Población</th>
         <td>{{ $family->address }}</td>
+    </tr>
+    {{-- Consentimientos: el administrador los consulta antes de subir fotos o escribir por WhatsApp --}}
+    <tr>
+        <th>Consentimiento de fotos</th>
+        <td>{{ $family->photo_consent ? 'Sí' : 'No' }}</td>
+    </tr>
+    <tr>
+        <th>Consentimiento WhatsApp</th>
+        <td>{{ $family->whatsapp_consent ? 'Sí' : 'No' }}</td>
+    </tr>
+    <tr>
+        <th>Consentimiento tratamiento de datos</th>
+        <td>{{ $family->data_consent ? 'Sí' : 'No' }}</td>
+    </tr>
+    <tr>
+        <th>Estado</th>
+        <td>{{ $family->user->active ? 'Activa' : 'Desactivada' }}</td>
     </tr>
     <tr>
         <th>Creado</th>
@@ -46,11 +71,10 @@
                         — {{ $req->observations }}
                     @endif
 
-                    <form action="{{ route('requests.destroy', $family->user_id) }}" method="POST">
+                    <form action="{{ route('requests.destroy', $req->id) }}" method="POST" class="form-eliminar" data-mensaje="¿Quitar esta solicitud?">
                         @csrf
                         @method('DELETE')
-                        <input type="hidden" name="id_service" value="{{ $req->id_service }}">
-                        <button type="submit" class="btn-peligro" onclick="return confirm('¿Quitar esta solicitud?')">Quitar</button>
+                        <button type="submit" class="btn-peligro">Quitar</button>
                     </form>
                 </div>
             @empty
@@ -64,10 +88,10 @@
 <div class="botones">
 <a href="{{ route('families.edit', $family->user_id) }}" class="btn">Editar</a>
 
-<form action="{{ route('families.destroy', $family->user_id) }}" method="POST" class="en-linea">
+<form action="{{ route('families.destroy', $family->user_id) }}" method="POST" class="form-eliminar en-linea" data-mensaje="¿Seguro que quieres eliminar esta familia?">
     @csrf
     @method('DELETE')
-    <button type="submit" class="btn-peligro" onclick="return confirm('¿Seguro que quieres eliminar esta familia?')">
+    <button type="submit" class="btn-peligro">
         Eliminar
     </button>
 </form>

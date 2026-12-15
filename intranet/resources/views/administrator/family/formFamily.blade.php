@@ -35,7 +35,7 @@
         <input type="password" id="fam-password" name="password">
     </div>
     <div class="campo">
-        <label for="fam-address">Dirección</label><br>
+        <label for="fam-address">Población</label><br>
         <input type="text" id="fam-address" name="address" value="{{ $family->address ?? '' }}">
     </div>
 

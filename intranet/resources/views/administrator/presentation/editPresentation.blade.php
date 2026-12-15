@@ -7,7 +7,11 @@
     @csrf
     @method('PUT')
     <div class="campo">
-        <label for="speaker">Ponente</label><br>
+        <label for="title">Título</label><br>
+        <input type="text" id="title" name="title" value="{{ old('title', $presentation->title) }}" required>
+    </div>
+    <div class="campo">
+        <label for="speaker">Ponente principal</label><br>
         <input type="text" id="speaker" name="speaker" value="{{ old('speaker', $presentation->speaker) }}">
     </div>
     <div class="campo">
@@ -27,7 +31,7 @@
         <input type="text" id="address" name="address" value="{{ old('address', $presentation->address) }}">
     </div>
     <div class="campo">
-        <label for="pdf_info">PDF informativo (déjalo vacío para mantener el actual)</label><br>
+        <label for="pdf_info">PDF de la presentación (déjalo vacío para mantener el actual)</label><br>
         <input type="file" id="pdf_info" name="pdf_info" accept="application/pdf,.pdf">
     </div>
     <input type="submit" value="Guardar cambios">

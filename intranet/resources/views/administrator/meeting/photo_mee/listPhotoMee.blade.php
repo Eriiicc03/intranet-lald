@@ -15,9 +15,16 @@
 <div class="galeria">
     @forelse ($photos as $photo)
     <div>
-        <img src="{{ asset('storage/' . $photo->path) }}">
+        {{-- Enlace que abre el visor GLightbox. href = imagen en grande --}}
+        <a href="{{ asset('storage/' . $photo->path) }}"
+           class="glightbox"
+           data-gallery="meeting-{{ $meeting->id_meet }}">
+            <img src="{{ asset('storage/' . $photo->path) }}" alt="Foto de {{ $meeting->name }}">
+        </a>
+
+        {{-- El formulario queda fuera del enlace para que Eliminar no abra el visor --}}
         <form action="{{ route('photos.destroy', $photo) }}" method="POST"
-            onsubmit="return confirm('¿Seguro que quieres eliminar la imagen?')">
+            class="form-eliminar" data-mensaje="¿Seguro que quieres eliminar la imagen?">
             @csrf
             @method('DELETE')
             <button type="submit" class="btn-peligro">Eliminar</button>

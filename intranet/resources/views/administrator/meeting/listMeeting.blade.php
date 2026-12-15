@@ -11,6 +11,7 @@
             <th>Fecha</th>
             <th>Hora</th>
             <th>Ciudad</th>
+            <th>Descripción</th>
             <th>PDF</th>
             <th></th>
             <th></th>
@@ -23,6 +24,8 @@
         <td>{{$meeting->date}}</td>
         <td>{{$meeting->time}}</td>
         <td>{{$meeting->city}}</td>
+        {{-- Str::limit corta el texto largo a 80 letras para que la tabla no crezca --}}
+        <td>{{ Str::limit($meeting->description, 80) }}</td>
         <td>
             @if ($meeting->pdf_info)
             <a href="{{ asset('storage/' . $meeting->pdf_info) }}" download>Descargar PDF</a>
@@ -34,7 +37,7 @@
         <td><a href="{{ route('meetings.photos.index', $meeting) }}">Fotos ({{ $meeting->photo_mees_count }})</a></td>
         <td>
             <form action="{{ route('meetings.destroy', $meeting) }}" method="POST"
-                onsubmit="return confirm('¿Seguro que quieres eliminar {{ $meeting->name }}?')">
+                class="form-eliminar" data-mensaje="¿Seguro que quieres eliminar {{ $meeting->name }}?">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn-peligro">Eliminar</button>

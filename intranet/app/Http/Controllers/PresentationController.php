@@ -13,7 +13,7 @@ class PresentationController extends Controller
      */
     public function index()
     {
-        $presentations = Presentation::withCount('photoPres')->get();
+        $presentations = Presentation::withCount(['photoPres', 'documentPres'])->get();
         return view(
             'administrator.presentation.listPresentation',
             [
@@ -35,7 +35,10 @@ class PresentationController extends Controller
      */
     public function store(Request $request)
     {
+        $this->validar($request);
+
         $data = [
+            'title' => $request->input('title'),
             'speaker' => $request->input('speaker'),
             'date' => $request->input('date'),
             'city' => $request->input('city'),
@@ -79,7 +82,10 @@ class PresentationController extends Controller
      */
     public function update(Request $request, Presentation $presentation)
     {
+        $this->validar($request);
+
         $data = [
+            'title' => $request->input('title'),
             'speaker' => $request->input('speaker'),
             'date' => $request->input('date'),
             'city' => $request->input('city'),
@@ -118,5 +124,21 @@ class PresentationController extends Controller
         return redirect()
             ->route('presentations.index')
             ->with('success', 'Presentacion eliminada correctamente');
+    }
+
+    /**
+     * Reglas de validación comunes a store() y update().
+     * Si algo falla, Laravel vuelve al formulario con los errores.
+     */
+    private function validar(Request $request): void
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'speaker' => 'required|string|max:255',
+            'date' => 'required|date',
+            'city' => 'required|string|max:255',
+            'address' => 'required|string|max:255',
+            'pdf_info' => 'nullable|file|mimes:pdf|max:20480',
+        ]);
     }
 }

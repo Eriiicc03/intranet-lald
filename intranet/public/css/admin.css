@@ -83,6 +83,22 @@ nav a.activo {
     color: var(--azul);
 }
 
+/* Botón "Salir" del menú: con borde, para que no parezca un enlace más */
+.btn-salir {
+    margin-left: 25px;
+    padding: 4px 12px;
+    border: 2px solid var(--azul);
+    background-color: var(--blanco);
+    color: var(--azul);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.btn-salir:hover {
+    background-color: var(--azul);
+    color: var(--blanco);
+}
+
 
 /* ---------- 4. CONTENIDO ----------
    Caja blanca centrada donde va cada página. */
@@ -92,6 +108,13 @@ nav a.activo {
     padding: 20px 30px;
     background-color: var(--blanco);
     border-radius: 6px;
+}
+
+
+/* Caja del formulario de login, estrecha y centrada */
+.caja-login {
+    max-width: 420px;
+    margin: 20px auto;
 }
 
 
@@ -192,6 +215,8 @@ label {
 
 input[type="text"],
 input[type="email"],
+input[type="number"],
+input[type="url"],
 input[type="password"],
 input[type="date"],
 input[type="time"],
@@ -217,6 +242,18 @@ textarea:focus {
 }
 
 
+/* Campo con error (lo pone app.js) y su mensaje rojo debajo */
+.campo-error {
+    border-color: var(--rojo) !important;
+}
+
+.error-campo {
+    display: block;
+    margin-top: 4px;
+    color: var(--rojo-oscuro);
+    font-size: 14px;
+}
+
 /* Las casillas (checkbox) con un poco de espacio entre ellas */
 input[type="checkbox"] {
     margin-right: 5px;
@@ -224,6 +261,18 @@ input[type="checkbox"] {
 
 label + label {
     margin-left: 20px;
+}
+
+/* .lista-casillas = lista de casillas una debajo de otra (p. ej. médicos a los que enviar) */
+.lista-casillas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.lista-casillas label + label {
+    margin-left: 0;                   /* aquí van en columna, no hace falta separarlas */
 }
 
 
@@ -261,12 +310,178 @@ dialog::backdrop {
     margin-bottom: 5px;
 }
 
+/* Al pasar el ratón por una foto sale la lupa: se puede abrir en grande (GLightbox) */
+.galeria .glightbox {
+    cursor: zoom-in;
+}
 
-/* ---------- 10. PIE DE PÁGINA ----------
+
+/* .filtros = fila de filtros encima de un listado (estado, año, texto...) */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;                  /* en el móvil bajan a otra fila */
+    align-items: flex-end;
+    gap: 10px 20px;
+    margin: 15px 0;
+}
+
+.filtros select,
+.filtros input {
+    width: auto;                      /* no ocupan todo el ancho como en los formularios */
+}
+
+
+/* ---------- 10. MENSAJES Y ETIQUETAS ----------
+   .alerta-error = caja roja con los errores de validación (partials/errores).
+   .aviso = caja azul con un mensaje informativo.
+   .etiqueta = cajita pequeña de color para estados (Sí/No, Pendiente...). */
+.alerta-error {
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    border-left: 5px solid var(--rojo);
+    background-color: #ffe9ed;        /* rojo muy clarito */
+}
+
+.alerta-error ul {
+    margin: 5px 0 0;
+}
+
+.aviso {
+    margin: 20px 0;
+    padding: 15px 20px;
+    border-left: 5px solid var(--azul);
+    background-color: #e8f4fb;        /* azul muy clarito */
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    background-color: var(--gris-borde);
+    font-size: 14px;
+}
+
+.etiqueta-si {
+    background-color: var(--azul);
+    color: var(--blanco);
+}
+
+/* Colores de los estados de una solicitud */
+.estado-pending {
+    background-color: #fff3cd;        /* amarillo: pendiente */
+}
+
+.estado-processed {
+    background-color: var(--azul);    /* azul: tramitada al profesional */
+    color: var(--blanco);
+}
+
+.estado-closed {
+    background-color: var(--gris-borde); /* gris: cerrada */
+}
+
+/* .tarjeta = bloque con borde para cada presentación (vista del Comité) */
+.tarjeta {
+    margin-bottom: 25px;
+    padding: 15px 20px;
+    border: 1px solid var(--gris-borde);
+    border-left: 5px solid var(--azul);
+    border-radius: 6px;
+}
+
+.tarjeta h3 {
+    margin-top: 0;
+}
+
+
+/* ---------- 11. PIE DE PÁGINA ----------
    Azul oscuro con texto blanco, como el footer de lald.org. */
 footer {
     padding: 20px;
     background-color: var(--azul-oscuro);
     color: var(--blanco);
     text-align: center;
+}
+
+
+/* ---------- 12. ACCESIBILIDAD ----------
+   Que se vea bien dónde está el foco al moverse con el teclado (tecla Tab). */
+a:focus-visible,
+button:focus-visible,
+input[type="submit"]:focus-visible,
+input[type="checkbox"]:focus-visible {
+    outline: 3px solid var(--azul-oscuro);
+    outline-offset: 2px;
+}
+
+/* Enlace "Saltar al contenido": escondido fuera de la pantalla hasta que recibe el foco */
+.saltar {
+    position: absolute;
+    left: -9999px;
+}
+
+.saltar:focus {
+    left: 10px;
+    top: 10px;
+    z-index: 10;
+    padding: 8px 12px;
+    background-color: var(--blanco);
+}
+
+
+/* ---------- 13. RESPONSIVE (MÓVIL Y TABLET) ----------
+   @media aplica estos estilos solo si la pantalla mide 800px o menos. */
+@media (max-width: 800px) {
+    /* Logo arriba y menú debajo, centrados */
+    header {
+        flex-direction: column;
+        padding: 10px 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;              /* los enlaces bajan de línea si no caben */
+        justify-content: center;
+        gap: 8px 15px;
+        margin-top: 10px;
+    }
+
+    nav a,
+    .btn-salir {
+        margin-left: 0;
+    }
+
+    /* Menos margen alrededor del contenido */
+    .container {
+        margin: 15px 10px;
+        padding: 15px;
+    }
+
+    /* Las tablas anchas se pueden desplazar de lado en vez de romper la página */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    /* Los botones de una fila pasan a la siguiente si no caben */
+    .botones {
+        flex-wrap: wrap;
+    }
+
+    /* Las ventanas emergentes ocupan casi todo el ancho */
+    dialog {
+        width: 95%;
+    }
+
+    .galeria img {
+        width: 140px;
+        height: 105px;
+    }
+
+    label + label {
+        display: block;               /* casillas una debajo de otra */
+        margin-left: 0;
+        margin-top: 8px;
+    }
 }
