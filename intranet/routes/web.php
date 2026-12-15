@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\{
     AdministratorController,
+    DocumentPreController,
     FamilyController,
     MedicController,
     MeetingController,
@@ -40,6 +41,9 @@ Route::prefix('admin')->group(function () {
         ->only(['index', 'store', 'destroy']);
     //Anidado a presentations (sin shallow para no chocar con photos.destroy de meetings)
     Route::resource('presentations.photos', PhotoPreController::class)
+        ->only(['index', 'store', 'destroy']);
+    //Documentos de una presentation (PDF, acta, orden del día...)
+    Route::resource('presentations.documents', DocumentPreController::class)
         ->only(['index', 'store', 'destroy']);
     Route::resource('requests', RequestController::class);
 });
