@@ -19,15 +19,19 @@ class FamilyAreaController extends Controller
      */
     public function requests()
     {
-        // Solo las suyas: filtramos por su user_id
-        $requests = FamilyRequest::with('service')
-            ->where('user_id', Auth::id())
-            ->latest()
-            ->get();
+        $esAdmin = Auth::guard('admin')->check();
+
+        $query = FamilyRequest::with(['service', 'family.user'])->latest();
+
+        // La familia solo ve las suyas; el administrador las ve todas
+        if (!$esAdmin) {
+            $query->where('user_id', Auth::id());
+        }
 
         return view('family.listRequest', [
-            'requests' => $requests,
+            'requests' => $query->get(),
             'services' => Service::TYPES,
+            'esAdmin' => $esAdmin,
         ]);
     }
 
@@ -37,6 +41,13 @@ class FamilyAreaController extends Controller
      */
     public function storeRequest(Request $request)
     {
+        // El administrador no es una familia: las solicitudes las crea desde Familias
+        if (Auth::guard('admin')->check()) {
+            return redirect()
+                ->route('family.requests')
+                ->with('error', 'Como administrador, crea las solicitudes desde Familias > Solicitar servicio.');
+        }
+
         $request->validate([
             'type' => ['required', Rule::in(array_keys(Service::TYPES))],
             'observations' => 'nullable|string|max:1000',

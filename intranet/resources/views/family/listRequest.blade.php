@@ -4,6 +4,14 @@
 @section('content')
 <h2>Mis solicitudes de servicios</h2>
 
+@if ($esAdmin)
+    {{-- El administrador ve la página como la ve una familia, pero con todas las solicitudes --}}
+    <div class="aviso">
+        Estás viendo la zona de familias como administrador. Aquí salen las solicitudes de todas las familias.
+        Para cambiar su estado ve a <a href="{{ route('requests.index') }}">Solicitudes</a>.
+    </div>
+@endif
+
 {{-- Formulario para pedir un servicio --}}
 <h3>Pedir un servicio</h3>
 <form action="{{ route('family.requests.store') }}" method="POST">
@@ -31,6 +39,9 @@
     <thead>
         <tr>
             <th>Fecha</th>
+            @if ($esAdmin)
+                <th>Familia</th>
+            @endif
             <th>Servicio</th>
             <th>Comentario</th>
             <th>Estado</th>
@@ -40,6 +51,9 @@
         @forelse ($requests as $req)
         <tr>
             <td>{{ $req->created_at?->format('d/m/Y') ?? '-' }}</td>
+            @if ($esAdmin)
+                <td>{{ $req->family->user->name ?? '-' }}</td>
+            @endif
             <td>{{ $req->service->type_label }}</td>
             <td>{{ $req->observations ?? '-' }}</td>
             {{-- estado-pending, estado-processed o estado-closed: cada uno con su color --}}
@@ -47,7 +61,7 @@
         </tr>
         @empty
         <tr>
-            <td colspan="4">Todavía no has pedido ningún servicio.</td>
+            <td colspan="{{ $esAdmin ? 5 : 4 }}">Todavía no has pedido ningún servicio.</td>
         </tr>
         @endforelse
     </tbody>

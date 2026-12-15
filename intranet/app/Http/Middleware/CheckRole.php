@@ -11,21 +11,33 @@ use Symfony\Component\HttpFoundation\Response;
  * Deja pasar solo a los usuarios con el rol indicado y que estén activos.
  * Se usa en las rutas así: ->middleware('role:medic') o ->middleware('role:family')
  * (el alias 'role' está en bootstrap/app.php).
+ *
+ * Los administradores pueden entrar en todas las zonas.
  */
 class CheckRole
 {
     public function handle(Request $request, Closure $next, string $role): Response
     {
-        $user = Auth::user();
+        // 1. El administrador entra siempre
+        if (Auth::guard('admin')->check()) {
+            return $next($request);
+        }
 
-        // Si el administrador lo ha desactivado mientras estaba dentro, lo sacamos
+        $user = Auth::guard('web')->user();
+
+        // 2. Sin sesión: al login
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        // 3. Si el administrador lo ha desactivado mientras estaba dentro, lo sacamos
         if (!$user->active) {
             Auth::logout();
             return redirect()->route('login')
                 ->withErrors(['login' => 'Tu cuenta está desactivada. Ponte en contacto con la asociación.']);
         }
 
-        // Un médico no puede entrar en las páginas de familia y al revés
+        // 4. Un médico no puede entrar en las páginas de familia y al revés
         if ($user->role !== $role) {
             abort(403, 'No tienes permiso para ver esta página.');
         }

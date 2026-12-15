@@ -3,6 +3,8 @@
 
 @section('content')
 <h2>Comité de Expertos</h2>
+@include('medic.subnav')
+
 
 @if (!$esMiembro)
     {{-- El médico no es del Comité: ve que el apartado existe, pero no el contenido --}}

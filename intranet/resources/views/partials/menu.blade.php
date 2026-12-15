@@ -10,6 +10,9 @@
         <a href="{{ route('medics.index') }}" class="{{ request()->routeIs('medics.*') ? 'activo' : '' }}">Médicos</a>
         <a href="{{ route('families.index') }}" class="{{ request()->routeIs('families.*') ? 'activo' : '' }}">Familias</a>
         <a href="{{ route('requests.index') }}" class="{{ request()->routeIs('requests.*') ? 'activo' : '' }}">Solicitudes</a>
+        {{-- El administrador también puede entrar en las zonas de médico y de familia --}}
+        <a href="{{ route('medic.publications') }}" class="{{ request()->routeIs('medic.*') ? 'activo' : '' }}">Zona médicos</a>
+        <a href="{{ route('family.requests') }}" class="{{ request()->routeIs('family.*') ? 'activo' : '' }}">Zona familias</a>
     @endauth
 
     @auth('web')

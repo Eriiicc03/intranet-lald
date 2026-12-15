@@ -86,14 +86,14 @@ Route::prefix('admin')->middleware('auth:admin')->group(function () {
 });
 
 // ---------- PARTE DEL MÉDICO ----------
-// 'auth' = ha iniciado sesión (tabla users) y 'role:medic' = es médico y está activo
-Route::prefix('medic')->name('medic.')->middleware(['auth', 'role:medic'])->group(function () {
+// 'role:medic' = es médico y está activo, o es administrador (ver CheckRole)
+Route::prefix('medic')->name('medic.')->middleware('role:medic')->group(function () {
     Route::get('publications', [MedicAreaController::class, 'publications'])->name('publications');
     Route::get('committee', [MedicAreaController::class, 'committee'])->name('committee');
 });
 
 // ---------- PARTE DE LA FAMILIA ----------
-Route::prefix('family')->name('family.')->middleware(['auth', 'role:family'])->group(function () {
+Route::prefix('family')->name('family.')->middleware('role:family')->group(function () {
     Route::get('requests', [FamilyAreaController::class, 'requests'])->name('requests');
     Route::post('requests', [FamilyAreaController::class, 'storeRequest'])->name('requests.store');
 });

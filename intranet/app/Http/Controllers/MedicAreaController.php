@@ -31,10 +31,12 @@ class MedicAreaController extends Controller
      */
     public function committee()
     {
-        $medic = Auth::user()->medic;
+        // El administrador lo ve todo, como si fuera miembro del Comité
+        $esAdmin = Auth::guard('admin')->check();
+        $medic = $esAdmin ? null : Auth::user()->medic;
 
         // No es miembro: enseñamos el aviso y no cargamos ninguna presentación
-        if (!$medic || !$medic->is_member) {
+        if (!$esAdmin && (!$medic || !$medic->is_member)) {
             return view('medic.committee', [
                 'esMiembro' => false,
                 'presentations' => collect(),

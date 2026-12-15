@@ -3,6 +3,8 @@
 
 @section('content')
 <h2>Publicaciones científicas</h2>
+@include('medic.subnav')
+
 <p>Publicaciones de interés sobre LAL-D seleccionadas por la asociación.</p>
 
 {{-- Filtros: formulario GET, igual que en el panel del administrador.
