@@ -192,6 +192,8 @@ label {
 
 input[type="text"],
 input[type="email"],
+input[type="number"],
+input[type="url"],
 input[type="password"],
 input[type="date"],
 input[type="time"],
@@ -224,6 +226,18 @@ input[type="checkbox"] {
 
 label + label {
     margin-left: 20px;
+}
+
+/* .lista-casillas = lista de casillas una debajo de otra (p. ej. médicos a los que enviar) */
+.lista-casillas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.lista-casillas label + label {
+    margin-left: 0;                   /* aquí van en columna, no hace falta separarlas */
 }
 
 

@@ -16,7 +16,6 @@ use App\Http\Controllers\{
     ServiceController,
     UserController
 };
-use App\Models\Publication;
 
 // La página de inicio lleva directamente al panel de administración
 Route::redirect('/', '/admin/administrators')->name('app');
@@ -34,6 +33,8 @@ Route::prefix('admin')->group(function () {
     Route::resource('services', ServiceController::class);
     Route::resource('meetings', MeetingController::class);
     Route::resource('presentations', PresentationController::class);
+    //Enviar por correo publicaciones a los médicos marcados
+    Route::post('publications/send', [PublicationController::class, 'send'])->name('publications.send');
     Route::resource('publications', PublicationController::class);
     //Anidado a meetings
     Route::resource('meetings.photos', PhotoMeeController::class)
