@@ -11,9 +11,12 @@ class Request extends Model
 {
     protected $table = 'request';
 
-    protected $primaryKey = 'user_id';
-
-    public $incrementing = false;
+    // Estados de una solicitud: valor que se guarda => texto que se ve
+    public const STATUSES = [
+        'pending' => 'Pendiente',
+        'processed' => 'Tramitada al profesional',
+        'closed' => 'Cerrada',
+    ];
 
     public function family(): BelongsTo
     {
@@ -25,20 +28,9 @@ class Request extends Model
         return $this->belongsTo(Service::class, 'id_service', 'id_service');
     }
 
+    // $req->status_label devuelve el texto del estado
     public function getStatusLabelAttribute(): string
     {
-        return match ($this->status) {
-            'pending' => 'Pendiente',
-            'accepted' => 'Tramitada al profesional',
-            'rejected' => 'Cerrada',
-            default => $this->status,
-        };
-    }
-
-    protected function setKeysForSaveQuery($query)
-    {
-        return $query
-            ->where('user_id', $this->getOriginal('user_id', $this->getAttribute('user_id')))
-            ->where('id_service', $this->getOriginal('id_service', $this->getAttribute('id_service')));
+        return self::STATUSES[$this->status] ?? $this->status;
     }
 }

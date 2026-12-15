@@ -11,6 +11,13 @@ class Service extends Model
 {
     protected $table = 'service';
 
+    // Servicios que pueden pedir las familias: valor que se guarda => texto que se ve
+    public const TYPES = [
+        'psychological_support' => 'Soporte psicológico',
+        'social_support' => 'Soporte social',
+        'clinical_advice' => 'Asesoramiento clínico',
+    ];
+
     protected $primaryKey = 'id_service';
 
     public function requests(): HasMany
@@ -20,11 +27,6 @@ class Service extends Model
 
     public function getTypeLabelAttribute(): string
     {
-        return match ($this->type) {
-            'psychological_support' => 'Soporte psicológico',
-            'social_support' => 'Soporte social',
-            'clinical_advice' => 'Asesoramiento clínico',
-            default => $this->type,
-        };
+        return self::TYPES[$this->type] ?? $this->type;
     }
 }

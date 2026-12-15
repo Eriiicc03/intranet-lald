@@ -46,10 +46,9 @@
                         — {{ $req->observations }}
                     @endif
 
-                    <form action="{{ route('requests.destroy', $family->user_id) }}" method="POST" class="form-eliminar" data-mensaje="¿Quitar esta solicitud?">
+                    <form action="{{ route('requests.destroy', $req->id) }}" method="POST" class="form-eliminar" data-mensaje="¿Quitar esta solicitud?">
                         @csrf
                         @method('DELETE')
-                        <input type="hidden" name="id_service" value="{{ $req->id_service }}">
                         <button type="submit" class="btn-peligro">Quitar</button>
                     </form>
                 </div>

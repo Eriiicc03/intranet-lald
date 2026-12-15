@@ -267,6 +267,21 @@ dialog::backdrop {
 }
 
 
+/* .filtros = fila de filtros encima de un listado (estado, año, texto...) */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;                  /* en el móvil bajan a otra fila */
+    align-items: flex-end;
+    gap: 10px 20px;
+    margin: 15px 0;
+}
+
+.filtros select,
+.filtros input {
+    width: auto;                      /* no ocupan todo el ancho como en los formularios */
+}
+
+
 /* ---------- 10. MENSAJES Y ETIQUETAS ----------
    .alerta-error = caja roja con los errores de validación (partials/errores).
    .aviso = caja azul con un mensaje informativo.
