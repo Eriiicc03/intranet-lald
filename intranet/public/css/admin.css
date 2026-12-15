@@ -261,6 +261,11 @@ dialog::backdrop {
     margin-bottom: 5px;
 }
 
+/* Al pasar el ratón por una foto sale la lupa: se puede abrir en grande (GLightbox) */
+.galeria .glightbox {
+    cursor: zoom-in;
+}
+
 
 /* ---------- 10. PIE DE PÁGINA ----------
    Azul oscuro con texto blanco, como el footer de lald.org. */
