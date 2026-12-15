@@ -34,6 +34,10 @@ class AdministratorController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'user' => 'required|string|max:255|unique:administrator,user',
+            'password' => 'required|min:8',
+        ]);
 
         // La contraseña se hashea sola por el cast 'hashed' del modelo
         Administrator::create([
@@ -75,6 +79,12 @@ class AdministratorController extends Controller
      */
     public function update(Request $request, Administrator $administrator)
     {
+        $request->validate([
+            // Único, menos el suyo propio
+            'user' => 'required|string|max:255|unique:administrator,user,' . $administrator->id,
+            'password' => 'nullable|min:8',
+        ]);
+
         $administrator->user = $request->input('user');
 
         // Solo se cambia la contraseña si se ha escrito una nueva
@@ -94,6 +104,11 @@ class AdministratorController extends Controller
      */
     public function destroy(Administrator $administrator)
     {
+        // No dejamos que un administrador se borre a sí mismo (se quedaría sin poder entrar)
+        if (auth('admin')->id() === $administrator->id) {
+            return back()->with('error', 'No puedes eliminar tu propio usuario');
+        }
+
         $administrator->delete();
 
         return redirect()

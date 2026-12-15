@@ -23,7 +23,11 @@
         <input type="text" id="city" name="city" value="{{ old('city', $meeting->city) }}">
     </div>
     <div class="campo">
-        <label for="pdf_info">PDF informativo (déjalo vacío para mantener el actual)</label><br>
+        <label for="description">Descripción</label><br>
+        <textarea id="description" name="description" rows="4">{{ old('description', $meeting->description) }}</textarea>
+    </div>
+    <div class="campo">
+        <label for="pdf_info">PDF de la presentación (déjalo vacío para mantener el actual)</label><br>
         <input type="file" id="pdf_info" name="pdf_info" accept="application/pdf,.pdf">
     </div>
     <input type="submit" value="Guardar cambios">
