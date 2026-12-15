@@ -21,7 +21,7 @@
         <td><a href="{{ route('administrators.show', $administrator) }}">Info</a>
             <a href="{{route('administrators.edit', $administrator)}}">Editar</a>
             <form action="{{ route('administrators.destroy', $administrator) }}" method="POST"
-                onsubmit="return confirm('¿Seguro que quieres eliminar a {{ $administrator->user }}?')">
+                class="form-eliminar" data-mensaje="¿Seguro que quieres eliminar a {{ $administrator->user }}?">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn-peligro">Eliminar</button>

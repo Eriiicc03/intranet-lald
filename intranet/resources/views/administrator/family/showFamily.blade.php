@@ -46,11 +46,11 @@
                         — {{ $req->observations }}
                     @endif
 
-                    <form action="{{ route('requests.destroy', $family->user_id) }}" method="POST">
+                    <form action="{{ route('requests.destroy', $family->user_id) }}" method="POST" class="form-eliminar" data-mensaje="¿Quitar esta solicitud?">
                         @csrf
                         @method('DELETE')
                         <input type="hidden" name="id_service" value="{{ $req->id_service }}">
-                        <button type="submit" class="btn-peligro" onclick="return confirm('¿Quitar esta solicitud?')">Quitar</button>
+                        <button type="submit" class="btn-peligro">Quitar</button>
                     </form>
                 </div>
             @empty
@@ -64,10 +64,10 @@
 <div class="botones">
 <a href="{{ route('families.edit', $family->user_id) }}" class="btn">Editar</a>
 
-<form action="{{ route('families.destroy', $family->user_id) }}" method="POST" class="en-linea">
+<form action="{{ route('families.destroy', $family->user_id) }}" method="POST" class="form-eliminar en-linea" data-mensaje="¿Seguro que quieres eliminar esta familia?">
     @csrf
     @method('DELETE')
-    <button type="submit" class="btn-peligro" onclick="return confirm('¿Seguro que quieres eliminar esta familia?')">
+    <button type="submit" class="btn-peligro">
         Eliminar
     </button>
 </form>

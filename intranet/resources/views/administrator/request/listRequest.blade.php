@@ -44,11 +44,11 @@
                     </form>
                 </td>
                 <td>
-                    <form action="{{ route('requests.destroy', $req->user_id) }}" method="POST">
+                    <form action="{{ route('requests.destroy', $req->user_id) }}" method="POST" class="form-eliminar" data-mensaje="¿Eliminar esta solicitud?">
                         @csrf
                         @method('DELETE')
                         <input type="hidden" name="id_service" value="{{ $req->id_service }}">
-                        <button type="submit" class="btn-peligro" onclick="return confirm('¿Eliminar esta solicitud?')">
+                        <button type="submit" class="btn-peligro">
                             Eliminar
                         </button>
                     </form>

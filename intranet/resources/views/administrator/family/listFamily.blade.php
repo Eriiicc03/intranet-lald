@@ -33,10 +33,10 @@
                         Solicitar Servei
                     </button>
 
-                    <form action="{{ route('families.destroy', $family->user_id) }}" method="POST">
+                    <form action="{{ route('families.destroy', $family->user_id) }}" method="POST" class="form-eliminar" data-mensaje="¿Seguro que quieres eliminar esta familia?">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn-peligro" onclick="return confirm('¿Seguro que quieres eliminar esta familia?')">
+                        <button type="submit" class="btn-peligro">
                             Eliminar
                         </button>
                     </form>

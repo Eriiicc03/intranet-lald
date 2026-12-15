@@ -40,7 +40,7 @@
         <td><a href="{{ route('presentations.photos.index', $presentation) }}">Fotos ({{ $presentation->photo_pres_count }})</a></td>
         <td>
             <form action="{{ route('presentations.destroy', $presentation) }}" method="POST"
-                onsubmit="return confirm('¿Seguro que quieres eliminar {{ $presentation->speaker }}?')">
+                class="form-eliminar" data-mensaje="¿Seguro que quieres eliminar {{ $presentation->speaker }}?">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn-peligro">Eliminar</button>
