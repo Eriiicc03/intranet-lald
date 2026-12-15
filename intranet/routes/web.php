@@ -16,6 +16,7 @@ use App\Http\Controllers\{
     PhotoMeeController,
     PhotoPreController,
     PresentationController,
+    ProfileController,
     PublicationController,
     RequestController,
     ServiceController,
@@ -31,7 +32,7 @@ Route::get('/', function () {
     if (Auth::check()) {
         return Auth::user()->role === 'medic'
             ? redirect()->route('medic.publications')
-            : redirect()->route('family.requests');
+            : redirect()->route('family.meetings');
     }
 
     // Sin sesión: al formulario de login
@@ -90,10 +91,15 @@ Route::prefix('admin')->middleware('auth:admin')->group(function () {
 Route::prefix('medic')->name('medic.')->middleware('role:medic')->group(function () {
     Route::get('publications', [MedicAreaController::class, 'publications'])->name('publications');
     Route::get('committee', [MedicAreaController::class, 'committee'])->name('committee');
+    Route::get('profile', [ProfileController::class, 'show'])->name('profile');
+    Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
 });
 
 // ---------- PARTE DE LA FAMILIA ----------
 Route::prefix('family')->name('family.')->middleware('role:family')->group(function () {
     Route::get('requests', [FamilyAreaController::class, 'requests'])->name('requests');
     Route::post('requests', [FamilyAreaController::class, 'storeRequest'])->name('requests.store');
+    Route::get('meetings', [FamilyAreaController::class, 'meetings'])->name('meetings');
+    Route::get('profile', [ProfileController::class, 'show'])->name('profile');
+    Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
 });

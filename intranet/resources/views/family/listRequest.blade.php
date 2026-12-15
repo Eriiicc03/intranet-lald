@@ -4,13 +4,7 @@
 @section('content')
 <h2>Mis solicitudes de servicios</h2>
 
-@if ($esAdmin)
-    {{-- El administrador ve la página como la ve una familia, pero con todas las solicitudes --}}
-    <div class="aviso">
-        Estás viendo la zona de familias como administrador. Aquí salen las solicitudes de todas las familias.
-        Para cambiar su estado ve a <a href="{{ route('requests.index') }}">Solicitudes</a>.
-    </div>
-@endif
+@include('family.subnav')
 
 {{-- Formulario para pedir un servicio --}}
 <h3>Pedir un servicio</h3>

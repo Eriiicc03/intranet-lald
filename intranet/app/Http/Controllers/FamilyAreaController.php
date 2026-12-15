@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Meeting;
 use App\Models\Request as FamilyRequest;
 use App\Models\Service;
 use Illuminate\Http\Request;
@@ -13,6 +14,29 @@ use Illuminate\Validation\Rule;
  */
 class FamilyAreaController extends Controller
 {
+    /**
+     * Encuentros de familias (trobades): los próximos y los que ya se han hecho.
+     */
+    public function meetings()
+    {
+        // Desde hoy en adelante, el más cercano primero
+        $proximos = Meeting::whereDate('date', '>=', today())
+            ->orderBy('date')
+            ->orderBy('time')
+            ->get();
+
+        // Los anteriores, el más reciente primero, con sus fotos
+        $pasados = Meeting::with('photoMees')
+            ->whereDate('date', '<', today())
+            ->orderByDesc('date')
+            ->get();
+
+        return view('family.listMeeting', [
+            'proximos' => $proximos,
+            'pasados' => $pasados,
+        ]);
+    }
+
     /**
      * Las solicitudes de servicio de la familia que ha iniciado sesión
      * y el formulario para pedir una nueva.

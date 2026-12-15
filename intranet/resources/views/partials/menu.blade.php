@@ -12,15 +12,18 @@
         <a href="{{ route('requests.index') }}" class="{{ request()->routeIs('requests.*') ? 'activo' : '' }}">Solicitudes</a>
         {{-- El administrador también puede entrar en las zonas de médico y de familia --}}
         <a href="{{ route('medic.publications') }}" class="{{ request()->routeIs('medic.*') ? 'activo' : '' }}">Zona médicos</a>
-        <a href="{{ route('family.requests') }}" class="{{ request()->routeIs('family.*') ? 'activo' : '' }}">Zona familias</a>
+        <a href="{{ route('family.meetings') }}" class="{{ request()->routeIs('family.*') ? 'activo' : '' }}">Zona familias</a>
     @endauth
 
     @auth('web')
         @if (Auth::user()->role === 'medic')
             <a href="{{ route('medic.publications') }}" class="{{ request()->routeIs('medic.publications') ? 'activo' : '' }}">Publicaciones</a>
             <a href="{{ route('medic.committee') }}" class="{{ request()->routeIs('medic.committee') ? 'activo' : '' }}">Comité de Expertos</a>
+            <a href="{{ route('medic.profile') }}" class="{{ request()->routeIs('medic.profile') ? 'activo' : '' }}">Mi perfil</a>
         @elseif (Auth::user()->role === 'family')
-            <a href="{{ route('family.requests') }}" class="{{ request()->routeIs('family.*') ? 'activo' : '' }}">Mis solicitudes</a>
+            <a href="{{ route('family.meetings') }}" class="{{ request()->routeIs('family.meetings') ? 'activo' : '' }}">Encuentros</a>
+            <a href="{{ route('family.requests') }}" class="{{ request()->routeIs('family.requests') ? 'activo' : '' }}">Mis solicitudes</a>
+            <a href="{{ route('family.profile') }}" class="{{ request()->routeIs('family.profile') ? 'activo' : '' }}">Mi perfil</a>
         @endif
     @endauth
 
