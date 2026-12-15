@@ -1,8 +1,12 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\{
     AdministratorController,
+    AuthController,
+    FamilyAreaController,
+    MedicAreaController,
     DocumentPreController,
     FamilyController,
     MedicController,
@@ -17,14 +21,38 @@ use App\Http\Controllers\{
     UserController
 };
 
-// La página de inicio lleva directamente al panel de administración
-Route::redirect('/', '/admin/administrators')->name('app');
+// La página de inicio manda a cada uno a su parte según quién haya iniciado sesión
+Route::get('/', function () {
+    if (Auth::guard('admin')->check()) {
+        return redirect()->route('administrators.index');
+    }
 
+    if (Auth::check()) {
+        return Auth::user()->role === 'medic'
+            ? redirect()->route('medic.publications')
+            : redirect()->route('family.requests');
+    }
+
+    // Sin sesión: al formulario de login
+    return redirect()->route('login');
+})->name('app');
+
+// ---------- LOGIN ----------
+// 'guest:web,admin' = solo si NO has iniciado sesión (si ya estás dentro te manda a tu inicio)
+Route::middleware('guest:web,admin')->group(function () {
+    Route::get('login', [AuthController::class, 'showLogin'])->name('login');
+    // throttle:5,1 = máximo 5 intentos por minuto, para frenar a quien pruebe contraseñas
+    Route::post('login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+});
+
+Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+
+// ---------- PANEL DE ADMINISTRADOR ----------
 // Todas las rutas del panel de administrador empiezan por /admin
 // (por ejemplo /admin/meetings). Los nombres de las rutas no cambian:
 // route('meetings.index') sigue funcionando igual en las vistas.
-// Así, cuando se haga la parte del usuario, sus rutas no chocarán con estas.
-Route::prefix('admin')->group(function () {
+// 'auth:admin' = solo entra quien ha iniciado sesión como administrador.
+Route::prefix('admin')->middleware('auth:admin')->group(function () {
     //Activar o desactivar un usuario (médico o familia)
     Route::patch('users/{user}/active', [UserController::class, 'toggleActive'])->name('users.active');
     Route::resource('administrators', AdministratorController::class);
@@ -48,4 +76,17 @@ Route::prefix('admin')->group(function () {
     Route::resource('presentations.documents', DocumentPreController::class)
         ->only(['index', 'store', 'destroy']);
     Route::resource('requests', RequestController::class);
+});
+
+// ---------- PARTE DEL MÉDICO ----------
+// 'auth' = ha iniciado sesión (tabla users) y 'role:medic' = es médico y está activo
+Route::prefix('medic')->name('medic.')->middleware(['auth', 'role:medic'])->group(function () {
+    Route::get('publications', [MedicAreaController::class, 'publications'])->name('publications');
+    Route::get('committee', [MedicAreaController::class, 'committee'])->name('committee');
+});
+
+// ---------- PARTE DE LA FAMILIA ----------
+Route::prefix('family')->name('family.')->middleware(['auth', 'role:family'])->group(function () {
+    Route::get('requests', [FamilyAreaController::class, 'requests'])->name('requests');
+    Route::post('requests', [FamilyAreaController::class, 'storeRequest'])->name('requests.store');
 });

@@ -83,6 +83,22 @@ nav a.activo {
     color: var(--azul);
 }
 
+/* Botón "Salir" del menú: con borde, para que no parezca un enlace más */
+.btn-salir {
+    margin-left: 25px;
+    padding: 4px 12px;
+    border: 2px solid var(--azul);
+    background-color: var(--blanco);
+    color: var(--azul);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.btn-salir:hover {
+    background-color: var(--azul);
+    color: var(--blanco);
+}
+
 
 /* ---------- 4. CONTENIDO ----------
    Caja blanca centrada donde va cada página. */
@@ -92,6 +108,13 @@ nav a.activo {
     padding: 20px 30px;
     background-color: var(--blanco);
     border-radius: 6px;
+}
+
+
+/* Caja del formulario de login, estrecha y centrada */
+.caja-login {
+    max-width: 420px;
+    margin: 20px auto;
 }
 
 
@@ -329,6 +352,33 @@ dialog::backdrop {
 .etiqueta-si {
     background-color: var(--azul);
     color: var(--blanco);
+}
+
+/* Colores de los estados de una solicitud */
+.estado-pending {
+    background-color: #fff3cd;        /* amarillo: pendiente */
+}
+
+.estado-processed {
+    background-color: var(--azul);    /* azul: tramitada al profesional */
+    color: var(--blanco);
+}
+
+.estado-closed {
+    background-color: var(--gris-borde); /* gris: cerrada */
+}
+
+/* .tarjeta = bloque con borde para cada presentación (vista del Comité) */
+.tarjeta {
+    margin-bottom: 25px;
+    padding: 15px 20px;
+    border: 1px solid var(--gris-borde);
+    border-left: 5px solid var(--azul);
+    border-radius: 6px;
+}
+
+.tarjeta h3 {
+    margin-top: 0;
 }
 
 

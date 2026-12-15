@@ -16,6 +16,17 @@ return Application::configure(basePath: dirname(__DIR__))
         // Confiar en el proxy hace que asset() y route() generen URLs https://
         // (si no, el navegador bloquea el CSS por "contenido mixto").
         $middleware->trustProxies(at: '*');
+
+        // Alias para comprobar el rol en las rutas: ->middleware('role:medic')
+        $middleware->alias([
+            'role' => \App\Http\Middleware\CheckRole::class,
+        ]);
+
+        // Si alguien sin sesión entra en una página privada, lo mandamos al login
+        $middleware->redirectGuestsTo(fn () => route('login'));
+
+        // Si alguien con sesión entra en el login, lo mandamos a su página de inicio
+        $middleware->redirectUsersTo(fn () => route('app'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
