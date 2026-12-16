@@ -24,7 +24,7 @@
     </div>
     <div class="campo">
         <label for="fam-email">Correo electrónico</label><br>
-        <input type="email" id="fam-email" name="email" value="{{ $family->user->email ?? '' }}">
+        <input type="email" id="fam-email" name="email" value="{{ $family->user->email ?? '' }}" autocomplete="off">
     </div>
     <div class="campo">
         <label for="fam-phone">Teléfono</label><br>
@@ -32,7 +32,7 @@
     </div>
     <div class="campo">
         <label for="fam-password">{{ isset($family) ? 'Nueva contraseña (opcional)' : 'Contraseña' }}</label><br>
-        <input type="password" id="fam-password" name="password">
+        <input type="password" id="fam-password" name="password" autocomplete="new-password">
     </div>
     <div class="campo">
         <label for="fam-address">Población</label><br>

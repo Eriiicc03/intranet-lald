@@ -12,7 +12,7 @@
     </div>
     <div class="campo">
         <label for="password">Nueva contraseña (déjalo vacío para mantener la actual)</label><br>
-        <input type="password" id="password" name="password">
+        <input type="password" id="password" name="password" autocomplete="new-password">
     </div>
     <input type="submit" value="Enviar">
 </form>
