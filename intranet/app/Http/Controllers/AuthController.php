@@ -39,8 +39,10 @@ class AuthController extends Controller
 
         // 2. ¿Es un médico o una familia? (columna "email" de la tabla users)
         if (Auth::attempt(['email' => $login, 'password' => $password])) {
-            // Si el administrador lo ha desactivado, no le dejamos entrar
-            if (!Auth::user()->active) {
+            // Si el administrador lo ha desactivado, no le dejamos entrar.
+            // Comparamos con === false: si la columna active aún no existe
+            // (no se ha hecho php artisan migrate) vale null y no bloqueamos a nadie.
+            if (Auth::user()->active === false) {
                 Auth::logout();
                 return back()
                     ->withInput($request->only('login'))
