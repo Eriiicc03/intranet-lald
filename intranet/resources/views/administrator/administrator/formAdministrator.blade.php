@@ -7,11 +7,11 @@
     @csrf
     <div class="campo">
         <label for="user">Usuario</label><br>
-        <input type="text" id="user" name="user">
+        <input type="text" id="user" name="user" autocomplete="off">
     </div>
     <div class="campo">
         <label for="password">Contraseña</label><br>
-        <input type="password" id="password" name="password">
+        <input type="password" id="password" name="password" autocomplete="new-password">
     </div>
     <input type="submit" value="Enviar">
 </form>

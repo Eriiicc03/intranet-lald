@@ -14,11 +14,13 @@
     </div>
     <div class="campo">
         <label for="email">Correo electrónico</label><br>
-        <input type="email" id="email" name="email" value="{{ old('email') }}" required>
+        <input type="email" id="email" name="email" value="{{ old('email') }}" autocomplete="off" required>
     </div>
+    {{-- autocomplete="new-password": que el navegador NO rellene aquí la contraseña
+         guardada del administrador (si no, al guardar se le pondría al médico). --}}
     <div class="campo">
         <label for="password">Contraseña (mínimo 8 caracteres)</label><br>
-        <input type="password" id="password" name="password" minlength="8" required>
+        <input type="password" id="password" name="password" minlength="8" autocomplete="new-password" required>
     </div>
     <div class="campo">
         <label for="phone">Teléfono de contacto</label><br>
