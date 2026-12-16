@@ -31,7 +31,8 @@ class CheckRole
         }
 
         // 3. Si el administrador lo ha desactivado mientras estaba dentro, lo sacamos
-        if (!$user->active) {
+        // (=== false por lo mismo que en AuthController: null = columna sin migrar)
+        if ($user->active === false) {
             Auth::logout();
             return redirect()->route('login')
                 ->withErrors(['login' => 'Tu cuenta está desactivada. Ponte en contacto con la asociación.']);
